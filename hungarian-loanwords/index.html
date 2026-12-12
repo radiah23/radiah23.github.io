@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where Does This Hungarian Word Come From? · Radiah Khan</title>
-<meta name="description" content="A deep learning project predicting whether a Hungarian word is native Uralic or a German, Slavic or Turkic loanword. Live code, data and results.">
+<meta name="description" content="Final deep learning project: predicting whether a Hungarian word is native Uralic or a German, Slavic or Turkic loanword from its spelling alone. 1,545 words, 0.681 macro-F1, live code and an in-browser model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -282,7 +282,7 @@ footer p { margin: 0 0 8px; }
 <div class="topbar"><div class="topbar-inner">
   <span class="crumb"><a href="/">radiah23.github.io</a> / projects / hungarian-loanwords</span>
   <nav class="topnav" aria-label="Sections">
-    <a href="#try">try it</a><a href="#data">data</a><a href="#results">results</a><a href="#code">code</a><a href="#words">words</a>
+    <a href="#try">try it</a><a href="#data">data</a><a href="#results">results</a><a href="#errors">errors</a><a href="#code">code</a><a href="#words">words</a>
   </nav>
 </div></div>
 
@@ -290,20 +290,21 @@ footer p { margin: 0 0 8px; }
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="status"><span class="pulse" aria-hidden="true"></span> Ongoing project · Milestone 1 submitted</div>
+  <div class="status"><span class="pulse" aria-hidden="true" style="animation:none"></span> Final submission · December 2026</div>
   <h1>Where does this <span class="q">Hungarian word</span> come from?</h1>
-  <p class="lede">Hungarian is a Uralic language, but over a thousand years it has borrowed heavily from its neighbors. We train models to read a single word, letter by letter, and guess whether it is <strong>native</strong> or a <strong>German</strong>, <strong>Slavic</strong> or <strong>Turkic</strong> loanword.</p>
-  <p class="sub">Team Winners: <strong>Joy, Radiah and Ellie</strong> · Deep Learning, Fall 2026. Everything below comes straight from the team repository: the code panel and project log update live as we push.</p>
+  <p class="lede">Hungarian is a Uralic language, but over a thousand years it has borrowed heavily from its neighbors. We train models to read a single word, from its spelling alone, and guess whether it is <strong>native</strong> or a <strong>German</strong>, <strong>Slavic</strong> or <strong>Turkic</strong> loanword.</p>
+  <p class="sub">Team Winners: <strong>Joy, Radiah and Ellie</strong> (equal contributions) · Deep Learning, Aquincum Institute of Technology, Fall 2026. All numbers on this page come from the final notebook, <code>combined_final.ipynb</code>, and its report.</p>
   <div class="btns">
     <a class="btn primary" href="https://github.com/inthecrowsnest/Hungarian-Loanword-Prediction-Model" target="_blank" rel="noopener">⌥ GitHub repository</a>
-    <a class="btn" href="https://colab.research.google.com/github/inthecrowsnest/Hungarian-Loanword-Prediction-Model/blob/main/combined_final.ipynb" target="_blank" rel="noopener">▶ Run the notebook in Colab</a>
+    <a class="btn" href="https://colab.research.google.com/github/inthecrowsnest/Hungarian-Loanword-Prediction-Model/blob/main/combined_final.ipynb" target="_blank" rel="noopener">▶ Run the final notebook in Colab</a>
+    <a class="btn" href="https://github.com/inthecrowsnest/Hungarian-Loanword-Prediction-Model/blob/main/combined_final_results.pdf" target="_blank" rel="noopener">📄 Final report (PDF)</a>
     <a class="btn" href="#code">{ } Browse the code</a>
   </div>
   <div class="kpis">
-    <div class="kpi"><div class="v">980</div><div class="l">labeled words after cleaning</div></div>
-    <div class="kpi"><div class="v">4</div><div class="l">origin classes</div></div>
-    <div class="kpi"><div class="v">0.609</div><div class="l">best macro-F1 (char n-grams)</div></div>
-    <div class="kpi"><div class="v">10,452</div><div class="l">parameters in the char-GRU</div></div>
+    <div class="kpi"><div class="v">1,545</div><div class="l">labeled words from 152M subtitle sentences</div></div>
+    <div class="kpi"><div class="v">0.681</div><div class="l">final macro-F1 (0.685 on 15 folds)</div></div>
+    <div class="kpi"><div class="v">+0.072</div><div class="l">over the char-GRU, better in 5/5 folds</div></div>
+    <div class="kpi"><div class="v">6</div><div class="l">models plus baselines, same grouped folds</div></div>
   </div>
 </section>
 
@@ -311,7 +312,7 @@ footer p { margin: 0 0 8px; }
 <section id="try">
   <p class="eyebrow">Try it</p>
   <h2>Type a Hungarian word</h2>
-  <p class="sub">This runs our character n-gram baseline, the best model from Milestone 1, right in your browser. It sees only the spelling of the word: no dictionary, no context. It's right about 64% of the time, so expect some confident mistakes.</p>
+  <p class="sub">This runs our character n-gram model (baseline B, 0.628 macro-F1 in cross-validation), retrained on all 1,545 words, right in your browser. It sees only the spelling: no dictionary, no context. The final model also needs huBERT, a 110M-parameter Hungarian BERT, which is too large to run here, so expect some confident mistakes.</p>
   <div class="try">
     <div class="panel">
       <label for="word" class="sr">Hungarian word</label>
@@ -335,37 +336,37 @@ footer p { margin: 0 0 8px; }
   <h2>Four classes, one word at a time</h2>
   <p class="sub">The input is a single lemma. The output is one of four origins. These are the most frequent words of each class in our subtitle data:</p>
   <div class="grid4">
-    <div class="ccard" style="--c:var(--c-inherited)"><span class="chip" style="--c:var(--c-inherited)">native (Uralic)</span><p>Inherited from Proto-Uralic and Proto-Finno-Ugric.</p><div class="words">tud · jön · mond · megy · lát · ember</div></div>
-    <div class="ccard" style="--c:var(--c-german)"><span class="chip" style="--c:var(--c-german)">German</span><p>Borrowed from German over many centuries of contact.</p><div class="words">fegyver · pont · kapitány · cél · herceg · vicc</div></div>
-    <div class="ccard" style="--c:var(--c-slavic)"><span class="chip" style="--c:var(--c-slavic)">Slavic</span><p>Borrowed from neighboring Slavic languages after the Hungarians settled.</p><div class="words">csinál · rend · dolog · baj · munka · pénz</div></div>
-    <div class="ccard" style="--c:var(--c-turkic)"><span class="chip" style="--c:var(--c-turkic)">Turkic</span><p>Mostly old West Old Turkic loans, from before the settlement.</p><div class="words">köszön · idő · apa · kis · erő · kép</div></div>
+    <div class="ccard" style="--c:var(--c-inherited)"><span class="chip" style="--c:var(--c-inherited)">native (Uralic)</span><p>Inherited from Proto-Uralic and Proto-Finno-Ugric.</p><div class="words">tud · mond · jön · megy · lát · ember</div></div>
+    <div class="ccard" style="--c:var(--c-german)"><span class="chip" style="--c:var(--c-german)">German</span><p>Borrowed from German over many centuries of contact.</p><div class="words">pont · fegyver · kapitány · telefon · autó · cél</div></div>
+    <div class="ccard" style="--c:var(--c-slavic)"><span class="chip" style="--c:var(--c-slavic)">Slavic</span><p>Borrowed from neighboring Slavic languages, mostly recent loans.</p><div class="words">baj · pokol · ablak · csere · csatorna · pletyka</div></div>
+    <div class="ccard" style="--c:var(--c-turkic)"><span class="chip" style="--c:var(--c-turkic)">Turkic</span><p>Mostly old West Old Turkic loans, from before the settlement.</p><div class="words">kér · szó · úr · köszön · idő · apa</div></div>
   </div>
 </section>
 
 <!-- ============ PIPELINE / DATA ============ -->
 <section id="data">
   <p class="eyebrow">Data pipeline</p>
-  <h2>From film subtitles to labeled words</h2>
-  <p class="sub">We wanted words people actually say, so the vocabulary comes from Hungarian film subtitles. The labels come from etymology databases.</p>
+  <h2>From the whole subtitle corpus to 1,545 labeled words</h2>
+  <p class="sub">We wanted words people actually say, so the vocabulary comes from Hungarian film subtitles; the labels come from etymology databases. Milestone 1 stopped after the first 1,000 labeled words it found, which favoured frequent native words. The final version reads the whole corpus.</p>
   <div class="pipe">
-    <div class="step"><h3>Read subtitles</h3><p>Hungarian OpenSubtitles (OPUS v2024), streamed from a 5 GB zip in shuffled file order without unzipping.</p><span class="tool">preprocessing_updated.py</span></div>
-    <div class="step"><h3>Lemmatize</h3><p>Tokenize and lemmatize; drop stop words, punctuation and non-alphabetic tokens; lowercase.</p><span class="tool">HuSpaCy hu_core_news_lg</span></div>
-    <div class="step"><h3>Label</h3><p>Look up each lemma in a label table built from Hungarian Wiktionary, with Turkic loans from CLDF. 2,075 words fall in the four classes.</p><span class="tool">build_table.py</span></div>
-    <div class="step"><h3>Clean</h3><p>Keep each lemma once with its subtitle count; stop at 1,000. Remove pronouns, names and lemmatizer junk: 980 remain.</p><span class="tool">tokens_dataset_updated.csv</span></div>
-    <div class="step"><h3>Evaluate</h3><p>5-fold stratified cross-validation by word; 15% of each training fold held out for early stopping. Primary metric: macro-F1.</p><span class="tool">m1_updated_model.ipynb</span></div>
+    <div class="step"><h3>Read subtitles</h3><p>The whole Hungarian OpenSubtitles corpus: 152M sentences, 664M words.</p><span class="tool">preprocessing_updated.py</span></div>
+    <div class="step"><h3>Lemmatize</h3><p>Lemmatize in context; each labeled lemma is confirmed in a real sentence and its corpus frequency kept.</p><span class="tool">HuSpaCy hu_core_news_lg</span></div>
+    <div class="step"><h3>Label</h3><p>Etymologies from Hungarian Wiktionary (kaikki.org) and the CLDF Turkic loanword list, with the source language kept for error analysis.</p><span class="tool">build_table.py</span></div>
+    <div class="step"><h3>Clean</h3><p>Remove pronouns, names and lemmatizer junk; NFC-normalize; 0 duplicates. 1,545 words remain.</p><span class="tool">tokens_dataset_updated.csv</span></div>
+    <div class="step"><h3>Split</h3><p>5 folds stratified by class and <em>grouped by word family</em>, so a root and its derivations never sit on both sides. Everything is fit on the training fold only.</p><span class="tool">StratifiedGroupKFold</span></div>
   </div>
 
   <div class="grid2" style="margin-top:16px">
     <div class="panel">
       <p class="panel-title">Words per class</p>
-      <p class="panel-sub">980 words; native words are the largest class (38%)</p>
+      <p class="panel-sub">1,545 words; German is now the largest class (45%), Slavic the smallest (8%)</p>
       <div class="bars" id="classBars"></div>
     </div>
     <div class="panel">
       <p class="panel-title">How often each class is spoken</p>
-      <p class="panel-sub">Median subtitle count per word: native words are far more frequent</p>
+      <p class="panel-sub">Median subtitle count per word (log scale): native words are by far the most frequent</p>
       <div class="bars" id="freqBars"></div>
-      <p class="axisnote">This is why a frequency-only model already beats guessing: very common words tend to be native.</p>
+      <p class="axisnote">A frequency-only model already beats guessing (0.343 macro-F1), and word length alone reaches 0.401, because loanwords split into more subword pieces (German 2.43 vs native 1.34). We report gains against that length-only baseline.</p>
     </div>
   </div>
 </section>
@@ -373,51 +374,49 @@ footer p { margin: 0 0 8px; }
 <!-- ============ MODELS ============ -->
 <section id="models">
   <p class="eyebrow">Models</p>
-  <h2>Three baselines and a character-level GRU</h2>
+  <h2>From a char-GRU to pretrained Hungarian BERT</h2>
+  <p class="sub">The data-size curve showed every model was still data-limited, so the final experiments add pretraining: huBERT (<code>SZTAKI-HLT/hubert-base-cc</code>), used frozen, fine-tuned, with LoRA adapters, and combined with the n-grams.</p>
   <div class="grid2">
     <div class="panel">
       <div class="tablewrap"><table class="t">
-        <thead><tr><th>Model</th><th>What it sees</th></tr></thead>
+        <thead><tr><th>ID</th><th>Model</th></tr></thead>
         <tbody>
-          <tr><td>Majority class</td><td>Nothing: always predicts “native”</td></tr>
-          <tr><td>Frequency only</td><td>Log subtitle count → logistic regression</td></tr>
-          <tr><td>Char n-gram LR</td><td>TF-IDF of 2–4 letter sequences → class-balanced logistic regression</td></tr>
-          <tr><td>Char-GRU</td><td>The word as a sequence of characters → bidirectional GRU</td></tr>
+          <tr><td class="mono">B</td><td>Char 2–4-gram TF-IDF → class-balanced logistic regression (Milestone 1 baseline)</td></tr>
+          <tr><td class="mono">R0</td><td>Char-level bidirectional GRU, embedding 16, hidden 32, dropout 0.3 (Milestone 1 model)</td></tr>
+          <tr><td class="mono">X1</td><td>Frozen huBERT: mean of subword vectors from an early layer (2–4, chosen by inner CV) → logistic regression</td></tr>
+          <tr><td class="mono">X2</td><td>huBERT fine-tuned, first 4 layers, 3 seeds</td></tr>
+          <tr><td class="mono">X4</td><td>huBERT frozen + LoRA adapters (r 8, α 16, query/value): 0.19% of the weights trained</td></tr>
+          <tr><td class="mono">X3</td><td>Ensemble: average of B's and X1's probabilities</td></tr>
+          <tr class="best"><td class="mono">I1</td><td><strong>Final model.</strong> One logistic regression on [n-gram TF-IDF | a × standardized huBERT layer]; a and C chosen by inner CV</td></tr>
         </tbody>
       </table></div>
-      <p class="note">The GRU passes a sanity check: with dropout off, it drives the training loss on 20 words (5 per class) to 0.0000 at 100% accuracy, so the model can learn and the training loop works.</p>
     </div>
     <div class="panel">
-      <p class="panel-title">Char-GRU architecture</p>
-      <p class="panel-sub">34 characters + pad/start/end tokens · weighted cross-entropy · Adam · early stopping on validation macro-F1</p>
-<pre class="snip"><code class="language-python">class CharGRU(nn.Module):
-    def __init__(self, dropout=0.3):
-        super().__init__()
-        self.emb  = nn.Embedding(37, 16, padding_idx=0)
-        self.gru  = nn.GRU(16, 32, batch_first=True,
-                           bidirectional=True)
-        self.drop = nn.Dropout(dropout)
-        self.out  = nn.Linear(2 * 32, 4)
-
-    def forward(self, x, lengths):
-        packed = pack_padded_sequence(self.emb(x), lengths,
-                     batch_first=True, enforce_sorted=False)
-        _, h = self.gru(packed)          # last state, both directions
-        return self.out(self.drop(torch.cat([h[0], h[1]], dim=1)))</code></pre>
-      <p class="note">lr 3e-3 · weight decay 1e-4 · batch 32 · up to 100 epochs, patience 15 · best epochs per fold: 8, 25, 12, 26, 11</p>
+      <p class="panel-title">Pipeline checks before any result</p>
+      <p class="panel-sub">E1–E5, run in the notebook; all pass</p>
+      <div class="tablewrap"><table class="t">
+        <tbody>
+          <tr><td class="mono">E1</td><td>16 training words decoded from the exact tensors the model receives; every label matches the label file.</td></tr>
+          <tr><td class="mono">E2</td><td>Initial loss 1.360 (1.381 class-weighted) vs ln 4 = 1.386: output layer and loss are wired correctly.</td></tr>
+          <tr><td class="mono">E3</td><td>The char-GRU memorizes one batch of 32 words (loss 0.0002, 100% accuracy).</td></tr>
+          <tr><td class="mono">E4</td><td>Baselines: majority 0.155, random 0.271, frequency 0.343, length 0.401.</td></tr>
+          <tr><td class="mono">E5</td><td>Shuffled labels: n-gram 0.263, GRU 0.230, at chance, so no leakage through the evaluation code.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Smallest meaningful difference: <strong>0.048 macro-F1</strong> (2 × the paired fold-to-fold std). Model differences are judged against it.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ RESULTS ============ -->
 <section id="results">
-  <p class="eyebrow">Milestone 1 results</p>
-  <h2>Spelling carries real signal, but the GRU doesn't beat n-grams yet</h2>
-  <p class="sub">Both character models more than quadruple the majority baseline's macro-F1. The GRU lands just below the n-gram model, a gap within the fold-to-fold variation, and its scores are much more stable across folds.</p>
+  <p class="eyebrow">Final results</p>
+  <h2>Pretraining helps, but only combined with the n-grams</h2>
+  <p class="sub">The final model I1 reaches <strong>0.681 ± 0.015</strong> macro-F1 (95% CI 0.654–0.706): +0.072 over the char-GRU and +0.053 over the n-gram, both better in 5 of 5 folds and larger than the noise. Frozen huBERT alone only ties the n-gram; fine-tuning and LoRA did not beat frozen features.</p>
 
   <div class="panel">
     <p class="panel-title">Macro-F1 by model</p>
-    <p class="panel-sub">Mean over 5 folds; whiskers show ± 1 standard deviation. Hover a bar for accuracy.</p>
+    <p class="panel-sub">Mean over the same 5 grouped test folds; whiskers show ± 1 standard deviation. Hover a bar for details.</p>
     <div class="rchart" id="rchart"></div>
     <div class="raxis" style="margin-top:6px"><span></span><div class="ticks" id="rticks"></div><span></span></div>
   </div>
@@ -425,39 +424,75 @@ footer p { margin: 0 0 8px; }
   <div class="grid2" style="margin-top:16px">
     <div class="panel">
       <p class="panel-title">Recall by class</p>
-      <p class="panel-sub">Share of each class's words that the model labels correctly</p>
-      <div class="legend"><span><i class="lg-ng"></i>Char n-gram LR</span><span><i class="lg-gru"></i>Char-GRU</span></div>
+      <p class="panel-sub">Share of each class's words labeled correctly, same 5 folds</p>
+      <div class="legend"><span><i class="lg-ng"></i>Char n-gram (B)</span><span><i class="lg-gru"></i>Final model (I1)</span></div>
       <div class="dots" id="dots"></div>
       <div class="raxis" style="grid-template-columns:96px 1fr;margin-top:6px"><span></span><div class="ticks" id="dticks"></div></div>
-      <p class="axisnote">The models diverge most on Turkic words: the GRU finds 48% of them, the n-gram model 57%.</p>
+      <p class="axisnote">I1 gains most on native (+0.08) and German (+0.13). Slavic stays hardest: it is the smallest class, with about 24 test words per fold.</p>
     </div>
     <div class="panel">
-      <p class="panel-title">Where the models get confused</p>
-      <p class="panel-sub">Row-normalized confusion matrix over all folds (rows: true class)</p>
-      <div class="seg" role="group" aria-label="Model"><button type="button" aria-pressed="true" data-m="ng">Char n-gram LR</button><button type="button" aria-pressed="false" data-m="gru">Char-GRU</button></div>
-      <div class="cmwrap"><table class="cm" id="cm"></table></div>
-      <p class="axisnote">The biggest error for both models: 23% of Turkic words are mistaken for native words. A likely reason: Old Turkic loans are over a thousand years old and have had time to take on Hungarian sound patterns.</p>
+      <p class="panel-title">Repeated cross-validation picks the final model</p>
+      <p class="panel-sub">3 split seeds × 5 grouped folds = 15 test folds per model</p>
+      <div class="rchart" id="rchart2"></div>
+      <div class="raxis" style="margin-top:6px"><span></span><div class="ticks" id="rticks2"></div><span></span></div>
+      <p class="axisnote">With one split, X3 and I1 could not be told apart. The decision rule was fixed <em>before</em> the rerun: I1 unless its 15-fold mean is lower than X3's. I1 led by +0.025 (better in 11/15 folds), within the noise, so I1 is a choice, not a proven improvement.</p>
     </div>
   </div>
 
   <div class="panel" style="margin-top:16px">
     <p class="panel-title">Full results table</p>
     <div class="tablewrap"><table class="t" id="rtable">
-      <thead><tr><th>Model</th><th style="text-align:right">Accuracy</th><th style="text-align:right">Macro-F1</th><th style="text-align:right">Native</th><th style="text-align:right">German</th><th style="text-align:right">Slavic</th><th style="text-align:right">Turkic</th></tr></thead>
+      <thead><tr><th>Model</th><th style="text-align:right">Macro-F1</th><th style="text-align:right">95% CI</th><th style="text-align:right">Train F1</th><th style="text-align:right">Gain over length only</th></tr></thead>
       <tbody></tbody>
     </table></div>
-    <p class="note">Mean ± std over 5 stratified folds. Class columns are recall.</p>
+    <p class="note">Mean ± std over 5 grouped test folds; the CI is a bootstrap on the pooled out-of-fold predictions. Train F1 shows how much each model memorizes (fine-tuned huBERT: 0.967).</p>
+  </div>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section id="errors">
+  <p class="eyebrow">Error analysis</p>
+  <h2>The models learn how old a loan is, more than where it came from</h2>
+  <p class="sub">Older loans have had centuries to adapt to Hungarian spelling, so they look native. Within the same source language, older borrowings are labeled native far more often than newer ones.</p>
+  <div class="grid2">
+    <div class="panel">
+      <p class="panel-title">Share of loanwords the final model calls “native”</p>
+      <p class="panel-sub">Older layer vs newer layer of the same source language</p>
+      <div class="bars" id="ageBars"></div>
+      <p class="axisnote">* held-out word lists, not used in training. Caveats: small groups (14 Middle High German words), and source language is only a proxy for date.</p>
+    </div>
+    <div class="panel">
+      <p class="panel-title">Final model, per class</p>
+      <p class="panel-sub">Out-of-fold predictions on all 1,545 words</p>
+      <div class="tablewrap"><table class="t">
+        <thead><tr><th>Class</th><th style="text-align:right">Precision</th><th style="text-align:right">Recall</th><th style="text-align:right">F1</th><th style="text-align:right">Words</th></tr></thead>
+        <tbody id="pcTable"></tbody>
+      </table></div>
+      <ul style="color:var(--ink-2);font-size:13.5px;padding-left:18px;margin:14px 0 0">
+        <li><strong>Native ↔ Turkic:</strong> 59% of missed Turkic words go to native, 78% of missed native words to Turkic. The confident mistakes are basic old vocabulary (<code>tart</code>, <code>szél</code>). Part is label disagreement: for 30 words Wiktionary says inherited and CLDF says Turkic.</li>
+        <li><strong>German ↔ Slavic:</strong> 50% of missed Slavic words go to German; many recent Slavic loans are international words (<code>diszpécser</code>).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ============ ROADMAP ============ -->
 <section id="roadmap">
   <p class="eyebrow">Progress</p>
-  <h2>Where the project stands</h2>
+  <h2>How the project got here</h2>
   <div class="ms">
-    <div class="panel"><h3>Data &amp; labels <span class="tag done">done</span></h3><ul><li>Label table from Wiktionary (kaikki.org) + CLDF Turkic loans</li><li>Subtitle → lemma pipeline with HuSpaCy</li><li>980 cleaned words with frequencies</li></ul></div>
-    <div class="panel"><h3>Milestone 1 <span class="tag done">submitted</span></h3><ul><li>Three baselines + char-GRU</li><li>5-fold CV, macro-F1</li><li>Error analysis: Turkic ↔ native confusion</li></ul></div>
-    <div class="panel"><h3>Next milestone <span class="tag now">in progress</span></h3><ul><li>Work continues in the repository. Follow along in the live project log below.</li></ul></div>
+    <div class="panel"><h3>Milestone 1 <span class="tag done">done</span></h3><ul><li>Subtitle → lemma pipeline with HuSpaCy; Wiktionary + CLDF labels</li><li>980 words (first 1,000 found)</li><li>Baselines + char-GRU; n-gram best at 0.609</li></ul></div>
+    <div class="panel"><h3>Milestone 2 <span class="tag done">done</span></h3><ul><li>Full corpus, grouped folds, pipeline checks</li><li>Frozen and fine-tuned huBERT, LoRA, ensemble X3</li><li>Two-class side experiments</li></ul></div>
+    <div class="panel"><h3>Final submission <span class="tag done">submitted</span></h3><ul><li>One-classifier model I1: 0.681 (0.685 on 15 folds)</li><li>Repeated CV with a pre-registered decision rule</li><li>Error analysis: age vs source; one Colab notebook, ~30 min on a T4</li></ul></div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <p class="panel-title">What did not work</p>
+    <ul style="color:var(--ink-2);font-size:13.5px;padding-left:18px;margin:6px 0 0">
+      <li>The char-GRU never beat the n-gram (0.608 vs 0.628, better in 0/5 folds): with about 1,050 training words, character counts win over what a GRU learns from scratch.</li>
+      <li>Fine-tuning huBERT gave only +0.007 over frozen features: it memorizes the training words and costs far more compute. LoRA's +0.013 over full fine-tuning is within the noise.</li>
+      <li>huBERT's last layer and [CLS] vector were weaker than early layers: later layers are built for context, which a single word does not have.</li>
+      <li>A two-class task (native vs loan) did not change the picture: 68% of the loanwords the model calls native are old or disputed Turkic, which spelling cannot separate. Old vs recent loans is much easier (kappa 0.814).</li>
+    </ul>
   </div>
 </section>
 
@@ -486,8 +521,8 @@ footer p { margin: 0 0 8px; }
 <!-- ============ WORDS ============ -->
 <section id="words">
   <p class="eyebrow">Dataset</p>
-  <h2>All 980 words</h2>
-  <p class="sub">The full training set, sorted by how often each word appears in the subtitles. Click a word to send it to the model above.</p>
+  <h2>All 1,545 words</h2>
+  <p class="sub">The full final dataset, sorted by how often each word appears in the subtitles. Click a word to send it to the model above.</p>
   <div class="panel">
     <div class="xbar">
       <label for="xq" class="sr">Search words</label>
@@ -500,9 +535,9 @@ footer p { margin: 0 0 8px; }
 </section>
 
 <footer>
-  <p><strong style="color:var(--ink)">Team Winners:</strong> Joy, Radiah and Ellie · Deep Learning, Fall 2026 · Page by <a href="/">Radiah Khan</a></p>
+  <p><strong style="color:var(--ink)">Team Winners:</strong> Joy, Radiah and Ellie · Deep Learning, Aquincum Institute of Technology, Fall 2026 · Page by <a href="/">Radiah Khan</a></p>
   <p>Data: Hungarian OpenSubtitles via <a href="https://opus.nlpl.eu/OpenSubtitles/corpus/version/OpenSubtitles" target="_blank" rel="noopener">OPUS</a> (Lison &amp; Tiedemann, 2016) · Hungarian Wiktionary via <a href="https://kaikki.org/dictionary/Hungarian/" target="_blank" rel="noopener">kaikki.org</a> · Turkic loanwords from CLDF (Róna-Tas &amp; Berta, 2011) · Lemmatization with <a href="https://huggingface.co/huspacy" target="_blank" rel="noopener">HuSpaCy</a>.</p>
-  <p>The in-browser model is the char n-gram logistic regression retrained on all 980 words; its weights are exported to JSON and run in JavaScript.</p>
+  <p>The in-browser model is the char n-gram logistic regression (baseline B, C = 1 by inner CV) retrained on all 1,545 words of the final dataset; its weights are exported to JSON and run in JavaScript. The final model I1 is in the repository.</p>
 </footer>
 </main>
 
@@ -534,19 +569,35 @@ function bindTip(el, html) {
   el.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
 }
 
-/* ---------- data (from m1_updated_model.ipynb outputs) ---------- */
-const CLASS_COUNTS = { inherited: 375, german: 261, slavic: 170, turkic: 174 };
-const MEDIAN_COUNT = { inherited: 20, german: 3, slavic: 7, turkic: 8 };
+/* ---------- data (from combined_final.ipynb outputs and combined_final_results.pdf) ---------- */
+const CLASS_COUNTS = { inherited: 355, german: 697, slavic: 122, turkic: 371 };
+const MEDIAN_COUNT = { inherited: 13156, german: 450, slavic: 431, turkic: 1822 };
+// f1: [mean, std over 5 grouped folds]; ci: bootstrap 95% CI; tr: train F1
 const RESULTS = [
-  { name: "Majority baseline", note: "always “native”", acc: [0.383, 0.000], f1: [0.138, 0.000], rec: [[1.000,0],[0,0],[0,0],[0,0]] },
-  { name: "Frequency only", note: "word frequency", acc: [0.435, 0.033], f1: [0.332, 0.038], rec: [[0.573,0.025],[0.690,0.070],[0.094,0.060],[0.087,0.073]] },
-  { name: "Char n-gram LR", note: "2–4 letter TF-IDF", acc: [0.637, 0.041], f1: [0.609, 0.041], rec: [[0.744,0.064],[0.598,0.032],[0.524,0.078],[0.574,0.032]], best: true },
-  { name: "Char-GRU", note: "bidirectional GRU", acc: [0.607, 0.013], f1: [0.576, 0.006], rec: [[0.715,0.050],[0.586,0.058],[0.535,0.097],[0.477,0.068]] },
+  { name: "Majority class", note: "always “German”", f1: [0.155, 0.000], ci: [0.150, 0.161], tr: null },
+  { name: "Length only", note: "chars + subword pieces", f1: [0.401, 0.021], ci: [0.378, 0.424], tr: null },
+  { name: "R0 char-GRU", note: "Milestone 1 model, 3 seeds", f1: [0.608, 0.010], ci: [0.576, 0.629], tr: 0.909 },
+  { name: "B char n-gram", note: "Milestone 1 baseline", f1: [0.628, 0.012], ci: [0.602, 0.656], tr: 0.905 },
+  { name: "X1 frozen huBERT", note: "early layer + LR", f1: [0.629, 0.016], ci: null, tr: 0.858 },
+  { name: "X2 fine-tuned huBERT", note: "first 4 layers, 3 seeds", f1: [0.636, 0.023], ci: null, tr: 0.967 },
+  { name: "X4 LoRA huBERT", note: "0.19% of weights, 3 seeds", f1: [0.648, 0.030], ci: null, tr: 0.929 },
+  { name: "X3 ensemble", note: "B + X1 probabilities", f1: [0.667, 0.032], ci: [0.642, 0.692], tr: 0.908 },
+  { name: "I1 final model", note: "one LR on B + X1 features", f1: [0.681, 0.015], ci: [0.654, 0.706], tr: 0.955, best: true },
 ];
-const CM = {
-  ng:  [[0.74,0.04,0.07,0.14],[0.14,0.60,0.18,0.08],[0.18,0.17,0.52,0.12],[0.23,0.06,0.13,0.57]],
-  gru: [[0.71,0.04,0.09,0.15],[0.16,0.59,0.19,0.07],[0.17,0.21,0.54,0.08],[0.23,0.14,0.16,0.48]],
-};
+const REPEATED = [
+  { name: "B char n-gram", note: "seeds 0.628 · 0.630 · 0.610", f1: [0.623, 0.032] },
+  { name: "X1 frozen huBERT", note: "seeds 0.629 · 0.617 · 0.645", f1: [0.630, 0.023] },
+  { name: "X3 ensemble", note: "seeds 0.667 · 0.653 · 0.657", f1: [0.659, 0.034] },
+  { name: "I1 final model", note: "seeds 0.681 · 0.684 · 0.689", f1: [0.685, 0.023], best: true },
+];
+// recall per class (native, German, Slavic, Turkic), split seed 0
+const RECALL = { ng: [0.68, 0.71, 0.48, 0.70], i1: [0.76, 0.84, 0.46, 0.69] };
+const PER_CLASS = [[0.73, 0.76, 0.74, 355], [0.90, 0.84, 0.87, 697], [0.42, 0.46, 0.44, 122], [0.65, 0.69, 0.67, 371]];
+const AGE = [
+  { c: "german", lab: "Middle High German", v: 0.29 }, { c: "german", lab: "modern German", v: 0.03 },
+  { c: "slavic", lab: "Common/South Slavic*", v: 0.22 }, { c: "slavic", lab: "modern Slavic", v: 0.07 },
+  { c: "turkic", lab: "old Turkic", v: 0.16 }, { c: "turkic", lab: "Ottoman Turkish*", v: 0.04 },
+];
 
 /* ---------- simple bars ---------- */
 function simpleBars(el, data, fmt, max) {
@@ -561,63 +612,52 @@ function simpleBars(el, data, fmt, max) {
   }
 }
 const total = Object.values(CLASS_COUNTS).reduce((a, b) => a + b, 0);
-simpleBars($("#classBars"), CLASS_COUNTS, (v) => `${v} <span class="muted">${Math.round(v / total * 100)}%</span>`, 375);
-simpleBars($("#freqBars"), MEDIAN_COUNT, (v) => `${v}×`, 20);
+simpleBars($("#classBars"), CLASS_COUNTS, (v) => `${v} <span class="muted">${Math.round(v / total * 100)}%</span>`, 697);
+(() => { const el = $("#freqBars"); el.innerHTML = ""; const lmax = Math.log10(20000);
+  for (const c of CLASSES) { const v = MEDIAN_COUNT[c]; el.insertAdjacentHTML("beforeend", `<div class="bar" style="--c:${CVAR(c)}"><span class="lab"><span class="chip" style="--c:${CVAR(c)}">${NAMES[c]}</span></span><div class="track"><div class="fill" style="width:${Math.log10(v) / lmax * 100}%"></div></div><span class="val">${v.toLocaleString("en-US")}×</span></div>`); } })();
+(() => { const el = $("#ageBars");
+  for (const a of AGE) { el.insertAdjacentHTML("beforeend", `<div class="bar" style="--c:${CVAR(a.c)};grid-template-columns:150px 1fr 50px"><span class="lab">${a.lab}</span><div class="track"><div class="fill" style="width:${a.v / 0.35 * 100}%"></div></div><span class="val">${Math.round(a.v * 100)}%</span></div>`); } })();
+$("#pcTable").innerHTML = PER_CLASS.map((r, i) => `<tr><td><span class="chip" style="--c:${CVAR(CLASSES[i])}">${NAMES[CLASSES[i]]}</span></td>${r.slice(0, 3).map((v) => `<td class="n">${v.toFixed(2)}</td>`).join("")}<td class="n">${r[3]}</td></tr>`).join("");
 
-/* ---------- results chart ---------- */
+/* ---------- results charts ---------- */
 const XMAX = 0.8, pct = (v) => (v / XMAX) * 100;
-const rc = $("#rchart");
-for (const r of RESULTS) {
-  const row = document.createElement("div");
-  row.className = "rrow" + (r.best ? " best" : "");
-  const lo = Math.max(0, r.f1[0] - r.f1[1]), hi = r.f1[0] + r.f1[1];
-  const grid = [0.2, 0.4, 0.6].map((g) => `<span class="grid" style="left:${pct(g)}%"></span>`).join("");
-  row.innerHTML = `<div class="name">${r.name}<small>${r.note}</small></div>
-    <div class="rtrack">${grid}<div class="fill" style="width:${pct(r.f1[0])}%"></div>${r.f1[1] > 0 ? `<div class="wh" style="left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%"></div>` : ""}</div>
-    <div class="num">${r.f1[0].toFixed(3)} <small>± ${r.f1[1].toFixed(3)}</small></div>`;
-  rc.appendChild(row);
-  bindTip(row, `<b>${r.name}</b><br>macro-F1 ${r.f1[0].toFixed(3)} ± ${r.f1[1].toFixed(3)}<br>accuracy ${r.acc[0].toFixed(3)} ± ${r.acc[1].toFixed(3)}`);
+function fchart(el, ticksEl, rows) {
+  for (const r of rows) {
+    const row = document.createElement("div");
+    row.className = "rrow" + (r.best ? " best" : "");
+    const lo = Math.max(0, r.f1[0] - r.f1[1]), hi = r.f1[0] + r.f1[1];
+    const grid = [0.2, 0.4, 0.6].map((g) => `<span class="grid" style="left:${pct(g)}%"></span>`).join("");
+    row.innerHTML = `<div class="name">${r.name}<small>${r.note}</small></div>
+      <div class="rtrack">${grid}<div class="fill" style="width:${pct(r.f1[0])}%"></div>${r.f1[1] > 0 ? `<div class="wh" style="left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%"></div>` : ""}</div>
+      <div class="num">${r.f1[0].toFixed(3)} <small>± ${r.f1[1].toFixed(3)}</small></div>`;
+    el.appendChild(row);
+    bindTip(row, `<b>${r.name}</b><br>macro-F1 ${r.f1[0].toFixed(3)} ± ${r.f1[1].toFixed(3)}` + (r.ci ? `<br>95% CI ${r.ci[0].toFixed(3)}–${r.ci[1].toFixed(3)}` : "") + (r.tr ? `<br>train F1 ${r.tr.toFixed(3)}` : ""));
+  }
+  ticksEl.innerHTML = [0, 0.2, 0.4, 0.6, 0.8].map((t) => `<span style="left:${pct(t)}%">${t.toFixed(1)}</span>`).join("");
 }
-$("#rticks").innerHTML = [0, 0.2, 0.4, 0.6, 0.8].map((t) => `<span style="left:${pct(t)}%">${t.toFixed(1)}</span>`).join("");
+fchart($("#rchart"), $("#rticks"), RESULTS);
+fchart($("#rchart2"), $("#rticks2"), REPEATED);
 
 /* ---------- recall dot plot ---------- */
-const ng = RESULTS[2], gru = RESULTS[3], dots = $("#dots");
+const dots = $("#dots");
 CLASSES.forEach((c, i) => {
-  const a = ng.rec[i][0], b = gru.rec[i][0];
+  const a = RECALL.ng[i], b = RECALL.i1[i];
   const row = document.createElement("div");
   row.className = "drow";
   row.innerHTML = `<span class="chip" style="--c:${CVAR(c)}">${NAMES[c]}</span>
     <div class="dtrack"><div class="link" style="left:${Math.min(a, b) * 100}%;width:${Math.abs(a - b) * 100}%"></div>
     <span class="dot ng" style="left:${a * 100}%"></span><span class="dot gru" style="left:${b * 100}%"></span></div>`;
   dots.appendChild(row);
-  bindTip(row, `<b>${NAMES[c]}</b><br>n-gram LR ${a.toFixed(3)} ± ${ng.rec[i][1].toFixed(3)}<br>char-GRU ${b.toFixed(3)} ± ${gru.rec[i][1].toFixed(3)}`);
+  bindTip(row, `<b>${NAMES[c]}</b><br>char n-gram ${a.toFixed(2)}<br>final model I1 ${b.toFixed(2)}`);
 });
 $("#dticks").innerHTML = [0, 0.25, 0.5, 0.75, 1].map((t) => `<span style="left:${t * 100}%">${t}</span>`).join("");
 
-/* ---------- confusion matrix ---------- */
-const RAMP = ["#1f2a38", "#184f95", "#1c5cab", "#256abf", "#2a78d6", "#3987e5", "#5598e7", "#6da7ec"];
-function cmColor(v) { return RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length * 1.15))]; }
-function drawCM(key) {
-  const m = CM[key], t = $("#cm");
-  let h = `<caption>Each row sums to 1. Diagonal = correct.</caption><thead><tr><th></th>${CLASSES.map((c) => `<th>${NAMES[c]}</th>`).join("")}</tr></thead><tbody>`;
-  m.forEach((row, i) => {
-    h += `<tr><th class="rowh">${NAMES[CLASSES[i]]}</th>` + row.map((v, j) => `<td data-i="${i}" data-j="${j}" style="background:${cmColor(v)};color:${v > 0.3 ? "#fff" : "var(--ink-2)"};${i === j ? "font-weight:600" : ""}">${v.toFixed(2)}</td>`).join("") + "</tr>";
-  });
-  t.innerHTML = h + "</tbody>";
-  t.querySelectorAll("td").forEach((td) => {
-    const i = +td.dataset.i, j = +td.dataset.j;
-    bindTip(td, i === j ? `${Math.round(m[i][j] * 100)}% of ${NAMES[CLASSES[i]]} words labeled correctly` : `${Math.round(m[i][j] * 100)}% of ${NAMES[CLASSES[i]]} words mistaken for ${NAMES[CLASSES[j]]}`);
-  });
-}
-document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  drawCM(b.dataset.m);
-}));
-drawCM("ng");
-
 /* ---------- results table ---------- */
-$("#rtable tbody").innerHTML = RESULTS.map((r) => `<tr class="${r.best ? "best" : ""}"><td>${r.name}</td>` +
-  [r.acc, r.f1, ...r.rec].map((x) => `<td class="n">${x[0].toFixed(3)} <span class="muted">± ${x[1].toFixed(3)}</span></td>`).join("") + "</tr>").join("");
+$("#rtable tbody").innerHTML = RESULTS.map((r) => `<tr class="${r.best ? "best" : ""}"><td>${r.name} <span class="muted" style="font-size:12.5px">${r.note}</span></td>` +
+  `<td class="n">${r.f1[0].toFixed(3)} <span class="muted">± ${r.f1[1].toFixed(3)}</span></td>` +
+  `<td class="n">${r.ci ? r.ci[0].toFixed(3) + "–" + r.ci[1].toFixed(3) : "–"}</td>` +
+  `<td class="n">${r.tr ? r.tr.toFixed(3) : "–"}</td>` +
+  `<td class="n">${r.f1[0] > 0.401 ? "+" + (r.f1[0] - 0.401).toFixed(3) : "–"}</td></tr>`).join("");
 
 hljs.highlightAll();
 
@@ -699,14 +739,15 @@ $("#xq").addEventListener("input", drawWords);
 fetch("words.json").then((r) => r.json()).then((w) => { WORDS = w; WORDMAP = new Map(w.map((x) => [x[0], x])); drawWords(); run(); });
 
 /* ---------- live code browser ---------- */
-const SNAPSHOT = [[".gitignore",113],["README.md",2734],["README_m1.md",5778],["build_table.py",5601],["cldf_turkic.csv",29345],["clean_labeled_subtitles.py",1279],["label_subtitles.py",2289],["labeled_subtitle_words.csv",20353],["labeled_words.csv",139412],["m1_updated_model.ipynb",187014],["preprocessing_updated.py",5179],["requirements.txt",45],["source_counts.csv",1426],["subtitles_to_jsonl.py",762],["tokens_dataset_updated.csv",81625],["words.csv",142136],["xml_to_csv.py",3685]];
+const SNAPSHOT = [["combined_final.ipynb",0],["combined_final_results.pdf",0],[".gitignore",113],["README.md",2734],["README_m1.md",5778],["build_table.py",5601],["cldf_turkic.csv",29345],["clean_labeled_subtitles.py",1279],["label_subtitles.py",2289],["labeled_subtitle_words.csv",20353],["labeled_words.csv",139412],["m1_updated_model.ipynb",187014],["preprocessing_updated.py",5179],["requirements.txt",45],["source_counts.csv",1426],["subtitles_to_jsonl.py",762],["tokens_dataset_updated.csv",81625],["words.csv",142136],["xml_to_csv.py",3685]];
 const GROUPS = [
-  ["Start here", (f) => /^(README.*\.md|m1_updated_model\.ipynb|requirements\.txt)$/.test(f)],
+  ["Start here", (f) => /^(README\.md|combined_final\.ipynb|combined_final_results\.pdf|requirements\.txt)$/.test(f)],
+  ["Earlier milestones", (f) => /^(m1_|m2_|teamWinners_|README_m1)/.test(f)],
   ["Pipeline", (f) => /\.py$/.test(f)],
   ["Data", (f) => /\.csv$/.test(f)],
   ["Other", () => true],
 ];
-function kb(n) { return n > 1024 ? (n / 1024).toFixed(0) + " KB" : n + " B"; }
+function kb(n) { if (!n) return ""; return n > 1024 ? (n / 1024).toFixed(0) + " KB" : n + " B"; }
 function renderTree(files, live) {
   const ul = $("#files"); ul.innerHTML = "";
   const used = new Set();
@@ -772,6 +813,7 @@ async function openFile(path, size) {
     let text = await res.text();
     if (token !== openToken) return;
     text = text.replace(/^﻿/, "");
+    if (path.endsWith(".pdf")) { body.innerHTML = `<div class="loading">PDFs open on GitHub: <a href="${GH(path)}" target="_blank" rel="noopener">${esc(path)} ↗</a></div>`; return; }
     if (path.endsWith(".ipynb")) body.innerHTML = renderNotebook(JSON.parse(text));
     else if (path.endsWith(".md")) body.innerHTML = `<div class="md-file">${DOMPurify.sanitize(marked.parse(text))}</div>`;
     else if (path.endsWith(".csv")) {

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,10 +40,10 @@
   <section class="hero wrap">
     <img class="hero__avatar" src="headshot.jpeg" alt="Radiah Khan">
     <div class="hero__body">
-      <p class="eyebrow">Northampton, MA &middot; Statistical &amp; Data Sciences, Smith College</p>
+      <p class="eyebrow">Smith College &middot; Statistical &amp; Data Sciences &middot; Exchange: Budapest (Fall 2026), Singapore (Spring 2027)</p>
       <h1 class="hero__name">Radiah Khan</h1>
       <p class="hero__bio">
-        Hi! I am an aspiring data scientist and mixed-methods researcher. Smith College '28, Statistical &amp; Data Sciences. I am interested in social analytics, clinical data, consumer behavior, AI/ML, and computational linguistics.
+        Hi! I am an aspiring data scientist and mixed-methods researcher. Smith College '28, Statistical &amp; Data Sciences (CGPA 3.98). This fall I am on exchange at the Aquincum Institute of Technology in Budapest, and in spring 2027 at the National University of Singapore. I am interested in social analytics, clinical data, consumer behavior, AI/ML, network science and computational linguistics.
       </p>
       <div class="hero__tools" aria-label="Languages and tools">
         <div class="tool-group">
@@ -60,12 +61,15 @@
           <span class="tool-group__label">ML &amp; Data Science</span>
           <ul class="chips">
             <li class="chip">PyTorch</li>
+            <li class="chip">Hugging Face</li>
             <li class="chip">scikit-learn</li>
             <li class="chip">pandas</li>
             <li class="chip">tidyverse</li>
             <li class="chip">NLTK</li>
             <li class="chip">spaCy</li>
             <li class="chip">NumPy</li>
+            <li class="chip">NetworkX</li>
+            <li class="chip">SciPy</li>
           </ul>
         </div>
         <div class="tool-group">
@@ -95,6 +99,7 @@
     <button class="tabnav__btn" data-tab="projects">Projects</button>
     <button class="tabnav__btn" data-tab="honors">Honors</button>
     <button class="tabnav__btn" data-tab="involvement">Campus Involvements</button>
+    <button class="tabnav__btn tabnav__btn--fun" data-tab="postcards">Postcards ✈</button>
   </nav>
 
   <!-- ===== Work Experience (timeline) ===== -->
@@ -107,28 +112,58 @@
 
       <li class="tl-item" data-tag="industry">
         <div class="tl-item__marker"></div>
-        <div class="tl-item__date">Jun 2026 — Aug 2026</div>
+        <div class="tl-item__date">Jan 2027 — May 2027</div>
         <div class="tl-item__card">
-          <h3>PCCTC Data Science Intern</h3>
-          <p class="tl-item__org">Memorial Sloan Kettering Cancer Center</p>
+          <h3>Agentic AI Fellow (Incoming)</h3>
+          <p class="tl-item__org">Break Through Tech &middot; Remote</p>
           <ul>
-            <li>Engineering 3 reproducible data pipelines (R Markdown) generating visit reports and monthly monitoring reports, and 10 TLFs (Tables, Listings, and Figures; gtsummary, gtreg) for a Phase 2 prostate cancer trial; building interactive and static visualizations with ggplot2 and ggiraph, all under CDISC clinical standards.</li>
-            <li>Contributing to 2 dataset derivations for a large-scale registry study in tidyverse; contributing to an internal R package with 1 internal function and full test coverage (testthat, withr, cli); enforcing reproducibility through renv.</li>
-            <li>Working cross-functionally with Data Management, Clinical Operations, and Biostatistics to align reporting deliverables across the trial lifecycle. All work managed under Git version control.</li>
+            <li>Selected for a 16-week program to build, evaluate and deploy AI agents with LangChain and LangGraph.</li>
           </ul>
         </div>
       </li>
 
       <li class="tl-item" data-tag="industry">
         <div class="tl-item__marker"></div>
-        <div class="tl-item__date">May 2025 — Aug 2025</div>
+        <div class="tl-item__date">Jun 2026 — Aug 2026</div>
+        <div class="tl-item__card">
+          <h3>Prostate Cancer Clinical Trials Consortium (PCCTC) Data Science Intern</h3>
+          <p class="tl-item__org">Memorial Sloan Kettering Cancer Center &middot; Remote</p>
+          <p class="tl-item__lead">Three projects, each turning a process that was manual or rebuilt for every study into code that is tested, reviewed and reusable. I read the protocols and data dictionaries first, checked every join and derived variable, and sent all work through pull requests and code review.</p>
+          <p class="tl-item__sub">1 &middot; PSA endpoint functions for the PCCTC R package</p>
+          <ul>
+            <li>Translated protocol rules into 3 reusable R functions for longitudinal prostate-specific antigen (PSA) data: doubling time (completed, unit tested, and checked against MSK's gold-standard tool), response at 30/50/90% or custom reductions with baseline, timing-window and confirmation rules, and PCWG3 progression on two paths (PSA declined vs never declined).</li>
+            <li>Cut the doubling-time calculation for 24 participants from about 44 minutes by hand to about 5 seconds; wrote a progression test suite (testthat) with 20 passing assertions covering 8 clinical scenarios and edge cases such as pre-baseline dates and undetectable or extreme PSA values.</li>
+          </ul>
+          <p class="tl-item__sub">2 &middot; TIDAL clinical trial reports</p>
+          <ul>
+            <li>Turned the protocol visit schedule into an overdue-visit report that flags participants whose expected visit is missing or outside its window, with days overdue; checked for duplicate IDs after every join.</li>
+            <li>Built a centralized monitoring report: 4 site-level tables (treatment modifications by dose level, off-treatment, off-study, adverse events), the dataset behind them, 3 interactive reactable tables and 3 visualizations (ggplot2, ggplotly), so the Study Team and Clinical Operations could prioritize site follow-up and review protocol adherence across sites.</li>
+            <li>Completed 2 disposition TLFs (tables, listings and figures), wrote the TLF run script, added adverse-event derivations and most of the safety outputs, and opened the pull request for the baseline and demographics table.</li>
+          </ul>
+          <p class="tl-item__sub">3 &middot; TALENT biospecimen billing report</p>
+          <ul>
+            <li>Met with the requesting team, then built the sample and biospecimen datasets and a quarterly table summarizing collected samples by cycle, calendar quarter and visit, replacing a manual quarterly count with a standard, reviewable one for invoicing.</li>
+            <li>Built a biospecimen inventory for the IRONMAN registry, handled missing PAXgene specimen IDs, and revised the pull request after review.</li>
+          </ul>
+          <p class="tl-item__sub">Supporting work</p>
+          <ul>
+            <li>Wrote unit tests for an internal data helper (testthat, withr, cli), fixed API drift so the EDC setup vignette renders again, and added internship training material to the team's Data Science Guide.</li>
+            <li>Set up GitHub Copilot and built naming-convention, daily-summary and pull-request review agents, while reviewing code, tests and clinical rules myself; worked with Data Management, Clinical Operations and Biostatistics throughout.</li>
+          </ul>
+          <ul class="chips chips--sm tl-item__chips"><li class="chip">R</li><li class="chip">tidyverse</li><li class="chip">testthat</li><li class="chip">reactable</li><li class="chip">ggplot2</li><li class="chip">Git / GitHub</li><li class="chip">CDISC</li></ul>
+        </div>
+      </li>
+
+      <li class="tl-item" data-tag="industry">
+        <div class="tl-item__marker"></div>
+        <div class="tl-item__date">May 2025 — Jul 2025</div>
         <div class="tl-item__card">
           <h3>Data Management Intern</h3>
-          <p class="tl-item__org">Solidago Foundation</p>
+          <p class="tl-item__org">Solidago Foundation &middot; Northampton, MA</p>
           <ul>
-            <li>Managed and analyzed 10 years of grant data (2008–2018) using Salesforce, Submittable, and MS Office Suite; built 3 relational databases and created a central system of 10 year-specific datasheets to standardize cover sheet analysis.</li>
-            <li>Qualitatively coded 200+ grant reports; built a tracking system for missing grants and identified discrepancies across three data batches.</li>
-            <li>Authored a reusable analysis guide for future interns; communicated findings to leadership and external contractors in weekly meetings and a final stakeholder presentation.</li>
+            <li>Led a 3-person team in daily standups, merged 1,000+ grant records into 3 relational databases in R, and cut project delivery time by 67% (three months to one).</li>
+            <li>Validated and updated records inside Salesforce: fuzzy matching on grantee names, hand review of ambiguous matches, and an Excel discrepancy tracker across 3 data batches.</li>
+            <li>Analyzed 18 years of grant data (R, Salesforce, Excel) and presented a 40-slide briefing to leadership that informed funding strategy; wrote how-to guides for non-technical staff.</li>
           </ul>
         </div>
       </li>
@@ -176,26 +211,40 @@
 
       <li class="tl-item" data-tag="research">
         <div class="tl-item__marker"></div>
-        <div class="tl-item__date">Jan 2026 — May 2026</div>
+        <div class="tl-item__date">Jan 2027 — Apr 2027</div>
         <div class="tl-item__card">
-          <h3>Research Assistant, Tinker Lab</h3>
-          <p class="tl-item__org">Computer Science Dept., Smith College &middot; Advisor: Dr. Katherine Kinnaird</p>
+          <h3>Incoming Research Intern, SMOL Lab</h3>
+          <p class="tl-item__org">Communications and New Media, National University of Singapore &middot; Advisor: Prof. Kokil Jaidka</p>
           <ul>
-            <li>Built a two-way automated survey system in Python, integrating Twilio's Messaging API and Google APIs with FastAPI middleware for real-time response ingestion, enabling rapid hypothesis testing on user intent at scale; applied spaCy named-entity recognition to structure qualitative responses for downstream analysis.</li>
-            <li>Built an NLP-based food recommendation pipeline using InstaFoodRoBERTa-NER for food entity recognition and ingredient classification, translating population-health constraints into personalized recommendations for a food-insecure patient population in Northampton.</li>
+            <li>Will research conversation repair in everyday text chats, and how LLMs handle the same misunderstandings.</li>
           </ul>
         </div>
       </li>
 
       <li class="tl-item" data-tag="research">
         <div class="tl-item__marker"></div>
-        <div class="tl-item__date">Sep 2025 — May 2026</div>
+        <div class="tl-item__date">Sep 2025 — Present</div>
         <div class="tl-item__card">
           <h3>Technical Researcher, Data Infrastructure Group Lab</h3>
-          <p class="tl-item__org">Statistical and Data Sciences Dept., Smith College &middot; Advisor: Dr. Nikko Stevens</p>
+          <p class="tl-item__org">Statistical and Data Sciences Dept., Smith College &middot; Advisor: Dr. Nikko Stevens &middot; <a href="https://www.science.smith.edu/sal/wp-content/uploads/sites/87/2026/08/SAL_DIG_Data_Center_Collaboration-scaled.jpg" target="_blank" rel="noopener">Collaboration Map</a></p>
           <ul>
-            <li>Built an NLP pipeline in Python (PyTorch, NLTK, Gensim) combining sentiment analysis, k-means and DEC–VAE clustering, and LDA topic modeling to segment AI-companion usage behavior across digital communities into actionable behavioral clusters; stress-tested model validity through silhouette scoring, HDBSCAN, and cross-institutional GitHub collaboration.</li>
-            <li>Built an interactive storymap from geospatial data-center infrastructure data in partnership with the Spatial Analysis Lab, using Python with ArcGIS, GeoPandas, and GDAL — cleaning and standardizing raw geospatial datasets to visualize infrastructure distribution patterns.</li>
+            <li>Analyzing 1,000 posts from AI-companion communities for a study across 3 universities (Smith, Brown, Penn State): embedding clusters did not separate (silhouette about 0.05), so I switched to LDA topic modeling (Gensim), which found 5 clear themes. No author data was collected. <a href="https://github.com/radiah23/Reddit-Text-Analysis" target="_blank" rel="noopener">Public code</a>.</li>
+            <li>Merged 6 public sources (Census, EIA, CDC, EPA, BTS, a data center atlas) into one county-level dataset for a data-center storymap with the Spatial Analysis Lab, and ran a data audit that resolved about 200 unmatched records, documented in data dictionaries and a cleaning log.</li>
+            <li>Reverse-engineering Android apps (APKs) with LLM-assisted tools to trace privacy and bias risks (paper in progress).</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="tl-item" data-tag="research">
+        <div class="tl-item__marker"></div>
+        <div class="tl-item__date">Jan 2026 — May 2026</div>
+        <div class="tl-item__card">
+          <h3>Research Assistant, Tinker Lab</h3>
+          <p class="tl-item__org">Computer Science Dept., Smith College &middot; Advisor: Dr. Katherine Kinnaird</p>
+          <ul>
+            <li>Prototyped a recipe recommendation pipeline for the Northampton Survival Center: a pretrained RoBERTa NER model (InstaFoodRoBERTa, Hugging Face) tags ingredients, then dietary filters and overlap scoring rank recipes.</li>
+            <li>Found that the NER model missed cooking methods and non-English dish names; evaluated BART-large-MNLI (zero-shot) and Llama-3-8B-Instruct, neither of which worked, and recommended a spaCy PhraseMatcher of common cooking verbs, which did.</li>
+            <li>Prototyped a two-way SMS survey on a FastAPI webhook (Twilio) that deduplicates retries by message ID, hashes phone numbers and parses replies with spaCy into Google Sheets, reaching people without smartphones and restarting a project stalled for 2 semesters.</li>
           </ul>
         </div>
       </li>
@@ -263,15 +312,15 @@
       </article>
 
 
-      <article class="project-card" data-cat="social">
-        <span class="project-card__theme">Social &amp; Text Analytics</span>
-        <h3>Hungarian Loanword Origins — Deep Learning (Team Project, Ongoing)</h3>
-        <p>Predicting whether a Hungarian word is native Uralic or a German, Slavic or Turkic loanword from its spelling alone; a character n-gram model reaches 0.609 macro-F1 on 980 subtitle words, over 4× the majority baseline, with a char-GRU close behind.</p>
+      <article class="project-card project-card--feature" data-cat="social">
+        <span class="project-card__theme">Deep Learning &amp; NLP</span>
+        <h3>Hungarian Loanword Origins (Team of 3, Final)</h3>
+        <p>Predicts whether a Hungarian word is native or a German, Slavic or Turkic loanword from its spelling alone, using 1,545 words from 152M subtitle sentences. Compared 6 models plus baselines on folds grouped by word family; the final model (n-gram + frozen huBERT features) reaches 0.681 macro-F1 (0.685 on 15 folds), beating the char-GRU in 5/5 folds. The models learn how old a loan is more than where it came from.</p>
         <div class="project-card__stack">
           <span class="stack-label">Stack</span>
-          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">scikit-learn</li><li class="chip">HuSpaCy</li><li class="chip">GRU</li></ul>
+          <ul class="chips chips--sm"><li class="chip">PyTorch</li><li class="chip">Hugging Face</li><li class="chip">LoRA</li><li class="chip">scikit-learn</li><li class="chip">HuSpaCy</li></ul>
         </div>
-        <a class="project-card__link" href="/hungarian-loanwords/">View Project Page →</a>
+        <a class="project-card__link" href="/hungarian-loanwords/">View Project Page (try the model) →</a>
         <a class="project-card__link" href="https://github.com/inthecrowsnest/Hungarian-Loanword-Prediction-Model" target="_blank" rel="noopener" style="margin-top:4px;">View on GitHub →</a>
       </article>
 
@@ -289,10 +338,10 @@
       <article class="project-card" data-cat="social">
         <span class="project-card__theme">Social &amp; Text Analytics</span>
         <h3>Reddit Text Analysis — r/MyBoyfriendIsAI</h3>
-        <p>Identified dominant emotional expression patterns and thematic clusters in 1,000 AI-companion discussion posts, using DEC–VAE clustering and LDA topic modeling to segment user behavior archetypes.</p>
+        <p>Public version of my DIG Lab pipeline on 1,000 posts from AI-companion communities: embedding clusters (k-means, DEC–VAE) did not separate (silhouette about 0.05), so I switched to LDA topic modeling, which found 5 clear themes, from loneliness and grief to roleplay.</p>
         <div class="project-card__stack">
           <span class="stack-label">Stack</span>
-          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">NLTK</li><li class="chip">PRAW</li><li class="chip">K-Means</li></ul>
+          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">Gensim (LDA)</li><li class="chip">NLTK</li><li class="chip">PRAW</li></ul>
         </div>
         <a class="project-card__link" href="https://github.com/radiah23/Reddit-Text-Analysis" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
@@ -321,15 +370,16 @@
 
       <!-- ── Policy & Civic Data ── -->
 
-      <article class="project-card" data-cat="policy">
+      <article class="project-card project-card--feature" data-cat="policy">
         <span class="project-card__theme">Complex Networks</span>
-        <h3>Fast Fashion Network — Global Clothing Trade (Team Project)</h3>
-        <p>Modeled global clothing trade as a weighted network linking 8 producer countries to consumer markets, combined with a supply-and-demand market, to simulate what happens to prices, production and wages when a hub is hit, rules get stricter or industry grows.</p>
+        <h3>Fast Fashion Network: When a Hub Fails (Team of 2)</h3>
+        <p>A supply-and-demand network model of clothing trade from the top 5 exporters to the EU and USA, where each producer ranks markets by tariff and freight cost. When the hub (China) loses half its factories, world prices rise 43% and trade falls 22%, far more than a random failure; the recovery model is checked against the 2019 Abqaiq oil shock.</p>
         <div class="project-card__stack">
           <span class="stack-label">Stack</span>
-          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">NetworkX</li><li class="chip">pandas</li><li class="chip">SciPy</li><li class="chip">BACI trade data</li></ul>
+          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">NetworkX</li><li class="chip">SciPy</li><li class="chip">pandas</li><li class="chip">BACI trade data</li></ul>
         </div>
-        <a class="project-card__link" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain" target="_blank" rel="noopener">View on GitHub →</a>
+        <a class="project-card__link" href="/fast-fashion-network/">View Storymap (interactive) →</a>
+        <a class="project-card__link" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain" target="_blank" rel="noopener" style="margin-top:4px;">View on GitHub →</a>
       </article>
 
       <article class="project-card" data-cat="policy">
@@ -382,12 +432,23 @@
       <article class="project-card" data-cat="dashboards">
         <span class="project-card__theme">Dashboards</span>
         <h3>Customer &amp; Delivery Intelligence Dashboard</h3>
-        <p>Identified $6.1M in revenue tied to at-risk and lost customer segments and an 8.11% late-delivery rate across 96K+ orders; built RFM segmentation and delivery-risk features in Databricks/Spark SQL, visualized via two interactive Tableau dashboards with live customer profile lookup.</p>
+        <p>Joined 9 tables in Spark SQL on Databricks to segment customers (RFM) and find an R$6.1M win-back opportunity in At Risk and Lost customers (past spend, in Brazilian reais), plus an 8.11% late-delivery rate across 96K+ delivered orders; built 2 interactive Tableau dashboards with customer profile lookup.</p>
         <div class="project-card__stack">
           <span class="stack-label">Stack</span>
           <ul class="chips chips--sm"><li class="chip">Databricks</li><li class="chip">Spark SQL</li><li class="chip">Tableau</li><li class="chip">RFM Segmentation</li></ul>
         </div>
         <a class="project-card__link" href="https://github.com/radiah23/customer-intelligence-olist-data" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+
+      <article class="project-card" data-cat="dashboards">
+        <span class="project-card__theme">Dashboards &middot; Hackathon Winner</span>
+        <h3>Energy Revenue Dashboard (Team of 2)</h3>
+        <p>Won 1st place at INEC by BEST Budapest (Fall 2026) with Yunxian Ding. Modeled an energy company's 8-sheet Excel workbook as a star schema, ran 10 data-quality checks on 1,468 service records across 10 workflow stages, and forecast 4 quarters of revenue with what-if scenarios in a Streamlit app.</p>
+        <div class="project-card__stack">
+          <span class="stack-label">Stack</span>
+          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">Streamlit</li><li class="chip">statsmodels</li><li class="chip">pytest</li></ul>
+        </div>
+        <a class="project-card__link" href="https://github.com/radiah23/energy-services-revenue-dashboard" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
 
       <article class="project-card" data-cat="dashboards">
@@ -404,10 +465,10 @@
       <article class="project-card" data-cat="packages">
         <span class="project-card__theme">Packages</span>
         <h3>MassMedicaidPy (Team Project)</h3>
-        <p>Simplified Medicaid eligibility determination for Massachusetts residents — automates income validation for households of 8+ earning up to $162K against real Federal Poverty Level thresholds.</p>
+        <p>An object-oriented Python package that checks Massachusetts Medicaid eligibility against 2024 poverty-line rules for 7 MassHealth and CHIP groups, up to the $162K CHIP limit for a household of 8, with 59 passing tests.</p>
         <div class="project-card__stack">
           <span class="stack-label">Stack</span>
-          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">pandas</li><li class="chip">pytest</li><li class="chip">PyPI Package</li></ul>
+          <ul class="chips chips--sm"><li class="chip">Python</li><li class="chip">OOP</li><li class="chip">unittest</li><li class="chip">pytest</li></ul>
         </div>
         <a class="project-card__link" href="https://github.com/radiah23/MassMedicaidPy" target="_blank" rel="noopener">View on GitHub →</a>
       </article>
@@ -446,6 +507,13 @@
       <li class="honors-item">
         <span class="honors-item__seal">✦</span>
         <div>
+          <h3>1st Place, INEC Hackathon by BEST Budapest</h3>
+          <p>Fall 2026 &middot; Energy Revenue Dashboard, with Yunxian Ding</p>
+        </div>
+      </li>
+      <li class="honors-item">
+        <span class="honors-item__seal">✦</span>
+        <div>
           <h3>Dean's List</h3>
           <p>Smith College, 2024–2025</p>
         </div>
@@ -481,16 +549,16 @@
           <h3>In-Class Assistant</h3>
           <p class="involvement-card__org">Jan–May 2026</p>
           <ul>
-            <li>Assist across 5 classes weekly for 85+ students in SDS 192: Introduction to Data Science and SDS 210: Introduction to Statistics.</li>
-            <li>Debug R code and explain statistical concepts during in-class sessions.</li>
+            <li>Assisted across 5 sections weekly for 85+ students in SDS 192: Introduction to Data Science and SDS 210: Introduction to Statistics; 90% student satisfaction.</li>
+            <li>Debugged R code and explained statistical concepts during in-class sessions.</li>
           </ul>
         </div>
         <div class="involvement-card__position">
           <h3>Tutor</h3>
           <p class="involvement-card__org">Jan–May 2026</p>
           <ul>
-            <li>Hold weekly tutoring hours for 8+ students in SDS 192: Introduction to Data Science, SDS 210: Introduction to Statistics, and SDS 291: Multiple Regression.</li>
-            <li>Support students with R programming, regression analysis, and statistical methods.</li>
+            <li>Held weekly tutoring hours for 8+ students in SDS 192: Introduction to Data Science, SDS 210: Introduction to Statistics, and SDS 291: Multiple Regression.</li>
+            <li>Supported students with R programming, regression analysis, and statistical methods.</li>
           </ul>
         </div>
       </article>
@@ -501,8 +569,8 @@
           <h3>Assessment Intern</h3>
           <p class="involvement-card__org">Jan–May 2026</p>
           <ul>
-            <li>Served as sole product owner for Joyapalooza's AI-powered live scoring dashboard, used by 10 judges and a 5-person organizing team to evaluate 20+ teams in real time.</li>
-            <li>Used Claude to accelerate development and an autonomous agent to summarize applicant submissions and generate 100+ live reports, cutting manual tallying time to zero. Built in JavaScript and MS Excel.</li>
+            <li>Served as sole product owner for Joyapalooza's AI-assisted live scoring dashboard (built with Claude, JavaScript and Excel), used by 10 judges and a 5-person organizing team in an 18-team competition.</li>
+            <li>Reviewed all 100+ LLM-generated reports before they were used, and edited about 15 weekly newsletter issues.</li>
           </ul>
         </div>
         <div class="involvement-card__position">
@@ -519,11 +587,11 @@
 
       <article class="involvement-card">
         <h3>Treasurer</h3>
-        <p class="involvement-card__org">Smithies in SDS &middot; 2025–2026</p>
+        <p class="involvement-card__org">Smithies in SDS &middot; Sep 2025 – May 2026</p>
         <ul>
-          <li>Manage annual budgeting for the club.</li>
-          <li>Organize events bridging upperclassmen and underclassmen in the SDS community.</li>
-          <li>Contribute to the planning and delivery of Python and SQL workshop series.</li>
+          <li>Managed the club's $1,000 annual budget.</li>
+          <li>Organized events bridging upperclassmen and underclassmen for 30+ students in the SDS community (94% satisfaction).</li>
+          <li>Helped plan and deliver Python and SQL workshop series.</li>
         </ul>
       </article>
       <article class="involvement-card">
@@ -547,11 +615,202 @@
     </div>
   </section>
 
+  <!-- ===== Postcards (hobby corner) ===== -->
+  <section class="tabpanel wrap" id="panel-postcards">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+    <style>
+      #panel-postcards { --pc-paper: #f6efe1; --pc-ink: #2b2418; --pc-red: #d2493b; --pc-blue: #2f6fb0; --pc-home: #e0a33a; --pc-lived: #4ec9b0; --pc-visit: #569cd6; --pc-next: #c586c0; }
+      .pc-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+      .pc-hero h2 { margin: 0; }
+      .pc-hero p { margin: 4px 0 0; color: var(--muted); max-width: 520px; }
+      .pc-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+      .pc-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; text-align: center; min-width: 78px; }
+      .pc-stat b { display: block; font-family: "Caveat", cursive; font-size: 28px; line-height: 1; color: var(--gold); }
+      .pc-stat span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+      .pc-mapwrap { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      #pcMap { height: 430px; background: #aad3df; }
+      .pc-legend { position: absolute; z-index: 500; left: 10px; bottom: 10px; background: rgba(246,239,225,.95); color: var(--pc-ink); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+      .pc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+      .pc-play { position: absolute; z-index: 500; right: 10px; top: 10px; font-family: var(--mono); font-size: 12px; background: var(--pc-red); color: #fff; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+      .pc-play:hover { filter: brightness(1.1); }
+      .pc-pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); display: grid; place-items: center; }
+      .pc-pin span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
+      .pc-pin.next { opacity: .75; border-style: dashed; }
+      .pc-tip { font-family: "Caveat", cursive; font-size: 19px; font-weight: 700; color: var(--pc-ink); background: var(--pc-paper); border: 0; padding: 1px 8px; border-radius: 4px; }
+      .pc-tip::before { display: none; }
+      .pc-filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 16px 0 12px; }
+      .pc-filters button { font-family: var(--mono); font-size: 12px; background: var(--paper); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+      .pc-filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
+      .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+      .pc-card { perspective: 900px; height: 150px; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; font: inherit; }
+      .pc-card:nth-child(3n+1) .pc-inner { --tilt: -1.6deg; } .pc-card:nth-child(3n+2) .pc-inner { --tilt: 1.2deg; } .pc-card:nth-child(3n) .pc-inner { --tilt: -.6deg; }
+      .pc-inner { position: relative; width: 100%; height: 100%; transform: rotate(var(--tilt, 0deg)); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.3,1.2); }
+      .pc-card.flipped .pc-inner { transform: rotate(0deg) rotateY(180deg); }
+      .pc-card:hover .pc-inner { transform: rotate(0deg) translateY(-3px); }
+      .pc-card.flipped:hover .pc-inner { transform: rotateY(180deg) translateY(-3px); }
+      .pc-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+      .pc-front { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .pc-front::after { content: ""; position: absolute; inset: 6px; border: 2px solid rgba(255,255,255,.55); border-radius: 4px; pointer-events: none; }
+      .pc-front small { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+      .pc-front b { font-family: "Caveat", cursive; font-size: clamp(26px, 2.6vw, 34px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: .95; text-shadow: 0 2px 6px rgba(0,0,0,.25); }
+      .pc-front .pc-emoji { position: absolute; top: 12px; left: 14px; font-size: 26px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+      .pc-stamp { position: absolute; top: 10px; right: 10px; width: 44px; height: 52px; background: var(--pc-paper); border: 3px dotted rgba(255,255,255,.9); outline: 2px solid var(--pc-paper); display: grid; place-items: center; font-size: 22px; transform: rotate(4deg); }
+      .pc-tag { position: absolute; top: 16px; left: 50px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; background: rgba(0,0,0,.35); padding: 2px 6px; border-radius: 3px; }
+      .pc-back { background: var(--pc-paper); color: var(--pc-ink); transform: rotateY(180deg); padding: 12px 14px; display: grid; grid-template-columns: 1fr 64px; gap: 8px; background-image: repeating-linear-gradient(transparent 0 23px, rgba(43,36,24,.12) 23px 24px); }
+      .pc-back p { margin: 0; font-family: "Caveat", cursive; font-size: 19px; line-height: 24px; border-right: 1px solid rgba(43,36,24,.25); padding-right: 8px; overflow: hidden; }
+      .pc-back .pc-post { display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+      .pc-postmark { width: 58px; height: 58px; border: 2px solid var(--pc-red); border-radius: 50%; color: var(--pc-red); font-family: var(--mono); font-size: 8.5px; text-align: center; display: grid; place-items: center; transform: rotate(-14deg); line-height: 1.15; padding: 4px; opacity: .85; }
+      .pc-back .pc-to { font-family: var(--mono); font-size: 9.5px; color: #6b604c; text-align: center; }
+      .pc-card.pulse .pc-inner { animation: pcPulse .9s ease 2; }
+      @keyframes pcPulse { 50% { transform: rotate(0deg) scale(1.06); } }
+      .pc-note { font-size: 12.5px; color: var(--muted); margin-top: 14px; }
+      @media (prefers-reduced-motion: reduce) { .pc-inner { transition: none; } .pc-card.pulse .pc-inner { animation: none; } }
+    </style>
+
+    <div class="pc-hero">
+      <div>
+        <h2>Postcards</h2>
+        <p>A little hobby corner: every place I've called home or wandered through so far. Click a pin or a postcard to flip it over, or press play to follow my route.</p>
+      </div>
+      <div class="pc-stats" id="pcStats"></div>
+    </div>
+
+    <div class="pc-mapwrap">
+      <div id="pcMap" role="img" aria-label="World map with a pin for every city on this page"></div>
+      <button class="pc-play" id="pcPlay" type="button">▶ Play my route</button>
+      <div class="pc-legend"><span><i style="background:var(--pc-home)"></i>home</span><span><i style="background:var(--pc-lived)"></i>lived</span><span><i style="background:var(--pc-visit)"></i>visited</span><span><i style="background:var(--pc-next)"></i>next stop</span></div>
+    </div>
+
+    <div class="pc-filters" id="pcFilters" role="group" aria-label="Filter postcards"></div>
+    <div class="pc-grid" id="pcGrid"></div>
+    <p class="pc-note">More stamps coming soon.</p>
+
+    <script>
+    (() => {
+      // kind: home | lived | visited | next. route: order along my life route (others are trips)
+      const CITIES = [
+        { n: "Chittagong", c: "Bangladesh", f: "🇧🇩", ll: [22.3569, 91.7832], k: "home", tag: "where I'm from", e: "⚓", g: ["#0f7a5c", "#2fae7f"], route: 1, back: "Where I'm from. Bangladesh's biggest seaport, where the Karnaphuli River meets the Bay of Bengal." },
+        { n: "Dhaka", c: "Bangladesh", f: "🇧🇩", ll: [23.8103, 90.4125], k: "home", tag: "grew up here", e: "🛺", g: ["#c0392b", "#e67e22"], route: 2, back: "Where I grew up. Often called the rickshaw capital of the world." },
+        { n: "Northampton", c: "Massachusetts, USA", f: "🇺🇸", ll: [42.3251, -72.6412], k: "lived", tag: "Smith College", e: "🍂", g: ["#7b3f1d", "#d4772b"], route: 3, back: "College town. Home of Smith College, where I study Statistical & Data Sciences." },
+        { n: "New York", c: "New York, USA", f: "🇺🇸", ll: [40.7128, -74.006], k: "lived", tag: "summer 2026", e: "🗽", g: ["#1f3b73", "#3f7fd9"], route: 4, back: "Summer 2026. The city that never sleeps, and Central Park's 843 acres to escape to." },
+        { n: "Budapest", c: "Hungary", f: "🇭🇺", ll: [47.4979, 19.0402], k: "lived", tag: "living here now", e: "♨️", g: ["#8e2d2d", "#3d7a44"], route: 5, back: "Living here now (Fall 2026). Buda and Pest became one city in 1873; the thermal baths are a must." },
+        { n: "Vienna", c: "Austria", f: "🇦🇹", ll: [48.2082, 16.3738], k: "visited", tag: "visited", e: "☕", g: ["#9b1c2c", "#d9545f"], back: "Viennese coffee-house culture is listed as intangible cultural heritage." },
+        { n: "Prague", c: "Czechia", f: "🇨🇿", ll: [50.0755, 14.4378], k: "visited", tag: "visited", e: "🌉", g: ["#3b3561", "#7a6fb3"], back: "The Charles Bridge has crossed the Vltava since the 14th century." },
+        { n: "Paris", c: "France", f: "🇫🇷", ll: [48.8566, 2.3522], k: "visited", tag: "visited", e: "🥐", g: ["#284b8c", "#c9424a"], back: "The Eiffel Tower was built for the 1889 World's Fair." },
+        { n: "Barcelona", c: "Spain", f: "🇪🇸", ll: [41.3874, 2.1686], k: "visited", tag: "visited", e: "🏖️", g: ["#d35400", "#f1c40f"], back: "Gaudí's Sagrada Família has been under construction since 1882." },
+        { n: "Rome", c: "Italy", f: "🇮🇹", ll: [41.9028, 12.4964], k: "visited", tag: "visited", e: "🏛️", g: ["#a0522d", "#e8a15c"], back: "The Colosseum opened in AD 80. Throw a coin in the Trevi Fountain to come back." },
+        { n: "Florence", c: "Italy", f: "🇮🇹", ll: [43.7696, 11.2558], k: "visited", tag: "visited", e: "🎨", g: ["#8c3b1e", "#d98a4e"], back: "Brunelleschi's dome still crowns the cathedral, six centuries on." },
+        { n: "Milan", c: "Italy", f: "🇮🇹", ll: [45.4642, 9.19], k: "visited", tag: "visited", e: "👗", g: ["#2c3e50", "#7f8c8d"], back: "Fashion capital, and home of Leonardo's Last Supper." },
+        { n: "Lake Como", c: "Italy", f: "🇮🇹", ll: [46.016, 9.2572], k: "visited", tag: "visited", e: "⛵", g: ["#1e6f8c", "#5fc1d9"], back: "A lake shaped like an upside-down Y, ringed by mountains." },
+        { n: "Naples", c: "Italy", f: "🇮🇹", ll: [40.8518, 14.2681], k: "visited", tag: "visited", e: "🍕", g: ["#b03a2e", "#f4d03f"], back: "The home of Neapolitan pizza, with Vesuvius on the horizon." },
+        { n: "Sorrento", c: "Italy", f: "🇮🇹", ll: [40.6263, 14.3758], k: "visited", tag: "visited", e: "🍋", g: ["#c9a227", "#f7e463"], back: "Lemon country: this is where limoncello comes from." },
+        { n: "Positano", c: "Italy", f: "🇮🇹", ll: [40.6281, 14.485], k: "visited", tag: "visited", e: "🌅", g: ["#e2725b", "#f7b267"], back: "Pastel houses stacked down the cliffs to the sea." },
+        { n: "Amalfi", c: "Italy", f: "🇮🇹", ll: [40.634, 14.6027], k: "visited", tag: "visited", e: "🌊", g: ["#0e6ba8", "#58b4e8"], back: "Once a powerful maritime republic; now the town that names the whole coast." },
+        { n: "Singapore", c: "Singapore", f: "🇸🇬", ll: [1.3521, 103.8198], k: "next", tag: "next stop · spring 2027", e: "🦁", g: ["#7d3c98", "#c39bd3"], route: 6, back: "Next stop! Exchange semester at NUS in Spring 2027." },
+      ];
+      const KCOL = { home: "var(--pc-home)", lived: "var(--pc-lived)", visited: "var(--pc-visit)", next: "var(--pc-next)" };
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const grid = document.getElementById("pcGrid");
+      const been = CITIES.filter((c) => c.k !== "next");
+
+      // stats
+      const toRad = (d) => d * Math.PI / 180;
+      const km = (a, b) => { const R = 6371, dLat = toRad(b[0] - a[0]), dLng = toRad(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+      const route = CITIES.filter((c) => c.route && c.k !== "next").sort((a, b) => a.route - b.route);
+      let dist = 0; for (let i = 1; i < route.length; i++) dist += km(route[i - 1].ll, route[i].ll);
+      const countries = new Set(been.map((c) => c.f)).size;
+      document.getElementById("pcStats").innerHTML =
+        `<div class="pc-stat"><b>${been.length}</b><span>cities</span></div><div class="pc-stat"><b>${countries}</b><span>countries</span></div><div class="pc-stat"><b>${Math.round(dist / 1000).toLocaleString("en-US")}k</b><span>km of moving</span></div>`;
+
+      // postcards
+      grid.innerHTML = CITIES.map((c, i) => `
+        <button class="pc-card" type="button" data-i="${i}" data-k="${c.k}" aria-label="Postcard from ${esc(c.n)}, click to flip">
+          <div class="pc-inner">
+            <div class="pc-face pc-front" style="--c1:${c.g[0]};--c2:${c.g[1]}">
+              <span class="pc-emoji" aria-hidden="true">${c.e}</span>
+              <span class="pc-stamp" aria-hidden="true">${c.f}</span>
+              <span class="pc-tag">${esc(c.tag)}</span>
+              <small>Greetings from</small><b style="${c.n.length > 9 ? "font-size:28px" : ""}">${esc(c.n)}</b>
+            </div>
+            <div class="pc-face pc-back">
+              <p>${esc(c.back)}</p>
+              <div class="pc-post"><div class="pc-postmark">${esc(c.n.toUpperCase())}<br>★<br>${esc(c.c.split(",").pop().trim().toUpperCase())}</div><div class="pc-to">to: radiah23<br>.github.io</div></div>
+            </div>
+          </div>
+        </button>`).join("");
+      grid.addEventListener("click", (e) => { const b = e.target.closest(".pc-card"); if (b) { b.classList.toggle("flipped"); focusCity(+b.dataset.i, false); } });
+
+      // filters
+      const F = [["all", "All"], ["home", "Home"], ["lived", "Lived"], ["visited", "Visited"], ["next", "Next stop"]];
+      const fbar = document.getElementById("pcFilters");
+      fbar.innerHTML = F.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
+      fbar.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        fbar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+        grid.querySelectorAll(".pc-card").forEach((c) => { c.style.display = b.dataset.f === "all" || c.dataset.k === b.dataset.f ? "" : "none"; });
+      });
+
+      // map (Leaflet loads only when this tab is first opened)
+      let map = null, markers = [];
+      function focusCity(i, flip = true) {
+        const c = CITIES[i];
+        if (map) { map.flyTo(c.ll, Math.max(map.getZoom(), 5), { duration: 1.1 }); markers[i].openTooltip(); }
+        const card = grid.querySelector(`[data-i="${i}"]`);
+        if (flip) { card.classList.add("flipped"); card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+        card.classList.remove("pulse"); void card.offsetWidth; card.classList.add("pulse");
+      }
+      function initMap() {
+        if (map || !window.L) return;
+        map = L.map("pcMap", { scrollWheelZoom: false, worldCopyJump: true }).setView([35, 20], 2);
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains: "abcd", maxZoom: 12,
+        }).addTo(map);
+        const full = [...route, CITIES.find((c) => c.k === "next")];
+        L.polyline(full.map((c) => c.ll), { color: "#d2493b", weight: 2.5, dashArray: "6 7", opacity: .85 }).addTo(map);
+        markers = CITIES.map((c, i) => {
+          const icon = L.divIcon({ className: "", html: `<div class="pc-pin${c.k === "next" ? " next" : ""}" style="background:${KCOL[c.k]}"><span>${c.e}</span></div>`, iconSize: [26, 26], iconAnchor: [4, 26] });
+          return L.marker(c.ll, { icon, title: c.n, riseOnHover: true }).addTo(map)
+            .bindTooltip(`${c.f} ${esc(c.n)}`, { direction: "top", offset: [9, -24], className: "pc-tip" })
+            .on("click", () => focusCity(i));
+        });
+        map.fitBounds(L.latLngBounds(CITIES.map((c) => c.ll)), { padding: [30, 30] });
+      }
+      function loadLeaflet() {
+        if (window.L) return initMap();
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+        s.onload = () => { initMap(); setTimeout(() => map && map.invalidateSize(), 50); };
+        document.head.appendChild(s);
+      }
+      const btn = document.querySelector('.tabnav__btn[data-tab="postcards"]');
+      btn.addEventListener("click", () => { loadLeaflet(); setTimeout(() => map && map.invalidateSize(), 60); });
+
+      // play the route
+      let playing = null;
+      document.getElementById("pcPlay").addEventListener("click", () => {
+        if (!map) return;
+        clearTimeout(playing);
+        const stops = [...route, CITIES.find((c) => c.k === "next")].map((c) => CITIES.indexOf(c));
+        let j = 0;
+        grid.querySelectorAll(".pc-card").forEach((c) => c.classList.remove("flipped"));
+        const step = () => {
+          const i = stops[j];
+          map.flyTo(CITIES[i].ll, 5, { duration: 1.6 }); markers[i].openTooltip();
+          const card = grid.querySelector(`[data-i="${i}"]`); card.classList.add("flipped");
+          if (++j < stops.length) playing = setTimeout(step, 2300);
+          else playing = setTimeout(() => map.fitBounds(L.latLngBounds(CITIES.map((c) => c.ll)), { padding: [30, 30] }), 2600);
+        };
+        step();
+      });
+    })();
+    </script>
+  </section>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Radiah Khan &middot; Northampton, MA &middot; <a href="mailto:radiahkhan23@gmail.com">radiahkhan23@gmail.com</a></p>
+    <p>Radiah Khan &middot; Smith College, Northampton, MA &middot; currently Budapest, Hungary &middot; <a href="mailto:radiahkhan23@gmail.com">radiahkhan23@gmail.com</a></p>
   </div>
 </footer>
 

@@ -28,3 +28,8 @@ filterButtons.forEach(btn => {
     });
   });
 });
+
+// Open a tab from the URL, e.g. radiah23.github.io/#postcards
+const hashTab = document.querySelector(`.tabnav__btn[data-tab="${location.hash.slice(1)}"]`);
+if (hashTab) hashTab.click();
+tabButtons.forEach(btn => btn.addEventListener('click', () => history.replaceState(null, '', `#${btn.dataset.tab}`)));
