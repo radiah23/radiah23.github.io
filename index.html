@@ -94,16 +94,16 @@
 
   <!-- ===== Tab nav ===== -->
   <nav class="tabnav wrap" aria-label="Section navigation">
-    <button class="tabnav__btn is-active" data-tab="work">Work Experience</button>
+    <button class="tabnav__btn is-active" data-tab="projects">Projects</button>
+    <button class="tabnav__btn" data-tab="work">Work Experience</button>
     <button class="tabnav__btn" data-tab="research">Research Experience</button>
-    <button class="tabnav__btn" data-tab="projects">Projects</button>
     <button class="tabnav__btn" data-tab="honors">Honors</button>
     <button class="tabnav__btn" data-tab="involvement">Campus Involvements</button>
     <button class="tabnav__btn tabnav__btn--fun" data-tab="postcards">Postcards ✈</button>
   </nav>
 
   <!-- ===== Work Experience (timeline) ===== -->
-  <section class="tabpanel is-active wrap" id="panel-work">
+  <section class="tabpanel wrap" id="panel-work">
     <div class="section-head">
       <h2>Work Experience</h2>
     </div>
@@ -116,9 +116,6 @@
         <div class="tl-item__card">
           <h3>Agentic AI Fellow (Incoming)</h3>
           <p class="tl-item__org">Break Through Tech &middot; Remote</p>
-          <ul>
-            <li>Building and evaluating AI agents with LangChain and LangGraph.</li>
-          </ul>
         </div>
       </li>
 
@@ -128,12 +125,6 @@
         <div class="tl-item__card">
           <h3>Prostate Cancer Clinical Trials Consortium (PCCTC) Data Science Intern</h3>
           <p class="tl-item__org">Memorial Sloan Kettering Cancer Center &middot; Remote</p>
-          <ul>
-            <li>Built reusable, tested R functions for clinical trial endpoints, cutting a manual calculation from about 44 minutes to 5 seconds.</li>
-            <li>Built clinical trial reports that helped the study team monitor sites and follow up on patient visits.</li>
-            <li>Worked with Data Management, Clinical Operations and Biostatistics, with all code going through review.</li>
-          </ul>
-          <ul class="chips chips--sm tl-item__chips"><li class="chip">R</li><li class="chip">tidyverse</li><li class="chip">testthat</li><li class="chip">ggplot2</li><li class="chip">Git / GitHub</li></ul>
         </div>
       </li>
 
@@ -143,10 +134,6 @@
         <div class="tl-item__card">
           <h3>Data Management Intern</h3>
           <p class="tl-item__org">Solidago Foundation &middot; Northampton, MA</p>
-          <ul>
-            <li>Led a small team to clean and merge grant records into relational databases in R, Salesforce and Excel.</li>
-            <li>Analyzed grant trends and presented the findings to leadership.</li>
-          </ul>
         </div>
       </li>
 
@@ -156,10 +143,6 @@
         <div class="tl-item__card">
           <h3>Data Science Student Cohort Member</h3>
           <p class="tl-item__org">Solidago Foundation &middot; SDS 238: Community-Based Data Science</p>
-          <ul>
-            <li>Digitized and cleaned archival grant records, then analyzed funding patterns over time in R.</li>
-            <li>Co-created an executive briefing on the findings for stakeholders.</li>
-          </ul>
         </div>
       </li>
 
@@ -169,10 +152,6 @@
         <div class="tl-item__card">
           <h3>Summer Intern</h3>
           <p class="tl-item__org">District Export Council Oregon &middot; U.S. Commercial Service</p>
-          <ul>
-            <li>Co-coordinated exporter-education events and moved the board onto a shared workspace.</li>
-            <li>Managed outreach, contact lists and website updates.</li>
-          </ul>
         </div>
       </li>
 
@@ -260,7 +239,7 @@
   </section>
 
   <!-- ===== Projects ===== -->
-  <section class="tabpanel wrap" id="panel-projects">
+  <section class="tabpanel is-active wrap" id="panel-projects">
     <div class="section-head">
       <h2>Projects</h2>
     </div>
