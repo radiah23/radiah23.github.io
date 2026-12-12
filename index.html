@@ -128,27 +128,11 @@
         <div class="tl-item__card">
           <h3>Prostate Cancer Clinical Trials Consortium (PCCTC) Data Science Intern</h3>
           <p class="tl-item__org">Memorial Sloan Kettering Cancer Center &middot; Remote</p>
-          <p class="tl-item__lead">Three projects, each turning a process that was manual or rebuilt for every study into code that is tested, reviewed and reusable. I read the protocols and data dictionaries first, checked every join and derived variable, and sent all work through pull requests and code review.</p>
-          <p class="tl-item__sub">1 &middot; PSA endpoint functions for the PCCTC R package</p>
           <ul>
-            <li>Translated protocol rules into 3 reusable R functions for longitudinal prostate-specific antigen (PSA) data: doubling time (completed, unit tested, and checked against MSK's gold-standard tool), response at 30/50/90% or custom reductions with baseline, timing-window and confirmation rules, and PCWG3 progression on two paths (PSA declined vs never declined).</li>
-            <li>Cut the doubling-time calculation for 24 participants from about 44 minutes by hand to about 5 seconds; wrote a progression test suite (testthat) with 20 passing assertions covering 8 clinical scenarios and edge cases such as pre-baseline dates and undetectable or extreme PSA values.</li>
-          </ul>
-          <p class="tl-item__sub">2 &middot; TIDAL clinical trial reports</p>
-          <ul>
-            <li>Turned the protocol visit schedule into an overdue-visit report that flags participants whose expected visit is missing or outside its window, with days overdue; checked for duplicate IDs after every join.</li>
-            <li>Built a centralized monitoring report: 4 site-level tables (treatment modifications by dose level, off-treatment, off-study, adverse events), the dataset behind them, 3 interactive reactable tables and 3 visualizations (ggplot2, ggplotly), so the Study Team and Clinical Operations could prioritize site follow-up and review protocol adherence across sites.</li>
-            <li>Completed 2 disposition TLFs (tables, listings and figures), wrote the TLF run script, added adverse-event derivations and most of the safety outputs, and opened the pull request for the baseline and demographics table.</li>
-          </ul>
-          <p class="tl-item__sub">3 &middot; TALENT biospecimen billing report</p>
-          <ul>
-            <li>Met with the requesting team, then built the sample and biospecimen datasets and a quarterly table summarizing collected samples by cycle, calendar quarter and visit, replacing a manual quarterly count with a standard, reviewable one for invoicing.</li>
-            <li>Built a biospecimen inventory for the IRONMAN registry, handled missing PAXgene specimen IDs, and revised the pull request after review.</li>
-          </ul>
-          <p class="tl-item__sub">Supporting work</p>
-          <ul>
-            <li>Wrote unit tests for an internal data helper (testthat, withr, cli), fixed API drift so the EDC setup vignette renders again, and added internship training material to the team's Data Science Guide.</li>
-            <li>Set up GitHub Copilot and built naming-convention, daily-summary and pull-request review agents, while reviewing code, tests and clinical rules myself; worked with Data Management, Clinical Operations and Biostatistics throughout.</li>
+            <li>Built 3 reusable R functions for prostate-specific antigen (PSA) endpoints (doubling time, response, PCWG3 progression), checked against MSK's gold-standard tool, cutting one calculation from about 44 minutes by hand to 5 seconds; wrote a test suite with 20 passing assertions across 8 clinical scenarios.</li>
+            <li>Built TIDAL trial reports: an overdue-visit report from the protocol schedule and a site monitoring report (4 site-level tables, 3 interactive tables, 3 visualizations) that helped the Study Team and Clinical Operations prioritize site follow-up; completed 2 disposition TLFs and most of the safety outputs.</li>
+            <li>Replaced a manual quarterly count with a reviewable biospecimen billing report for the TALENT trial, and built a biospecimen inventory for the IRONMAN registry.</li>
+            <li>Sent all work through pull requests and code review, wrote unit tests (testthat), and worked with Data Management, Clinical Operations and Biostatistics.</li>
           </ul>
           <ul class="chips chips--sm tl-item__chips"><li class="chip">R</li><li class="chip">tidyverse</li><li class="chip">testthat</li><li class="chip">reactable</li><li class="chip">ggplot2</li><li class="chip">Git / GitHub</li><li class="chip">CDISC</li></ul>
         </div>
