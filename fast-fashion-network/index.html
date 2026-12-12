@@ -88,6 +88,7 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
 .lbl::before { display: none; }
 .lbl small { font-weight: 400; color: var(--ink2); font-family: var(--mono); font-size: 11px; }
 .leaflet-container { font-family: var(--sans); }
+#map .leaflet-tile-pane { filter: grayscale(1) sepia(.18) brightness(1.06) contrast(.88); }
 .leaflet-popup-content { font-size: 13px; }
 
 /* lightbox */
@@ -312,7 +313,7 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
         <a class="btn" href="https://colab.research.google.com/github/radiah23/Modeling-Fast-Fashion-Supply-Chain/blob/main/Networks_FP_Model_v4.ipynb" target="_blank" rel="noopener">▶ Open model v4 in Colab</a>
         <a class="btn" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain/tree/main/fast_fashion_dataset" target="_blank" rel="noopener">Dataset (9 CSVs)</a>
       </div>
-      <p class="src">Data: WTO; CEPII BACI (HS 61–62); BGMEA; ILO; ITUC Global Rights Index 2026; Yale EPI 2026; H&amp;M Group wage data; Head &amp; Mayer (2014); CRS, IEA and press reports on Abqaiq 2019. Full list with links in the repository README. Map tiles © OpenStreetMap contributors © CARTO.</p>
+      <p class="src">Data: WTO; CEPII BACI (HS 61–62); BGMEA; ILO; ITUC Global Rights Index 2026; Yale EPI 2026; H&amp;M Group wage data; Head &amp; Mayer (2014); CRS, IEA and press reports on Abqaiq 2019. Full list with links in the repository README. Map tiles © OpenStreetMap contributors.</p>
       <p class="byline">Flora &amp; Radiah · Structure and Dynamics of Complex Networks, AIT Budapest · Page by <a href="/">Radiah Khan</a></p>
     </section>
 
@@ -363,9 +364,8 @@ const V4 = { order: [0, 1, 2, 3, 4], usWest: [true, false, true, false, false] }
 const map = L.map("map", { zoomControl: false, scrollWheelZoom: false, attributionControl: true, worldCopyJump: false, zoomSnap: 0.25 })
   .setView([28, 75], 2.5);
 L.control.zoom({ position: "bottomleft" }).addTo(map);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: "abcd", maxZoom: 10,
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 10,
 }).addTo(map);
 const layer = L.layerGroup().addTo(map);
 const R = (v, k) => Math.sqrt(v) * k; // circle radius in px ∝ sqrt(value)
