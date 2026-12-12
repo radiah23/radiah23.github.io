@@ -601,33 +601,34 @@
 
   <!-- ===== Postcards (hobby corner) ===== -->
   <section class="tabpanel wrap" id="panel-postcards">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
     <style>
-      #panel-postcards { --pc-paper: #f6efe1; --pc-ink: #2b2418; --pc-red: #d2493b; --pc-blue: #2f6fb0; --pc-home: #e0a33a; --pc-lived: #4ec9b0; --pc-visit: #569cd6; --pc-next: #c586c0; }
+      #panel-postcards { --pc-home: #dcdcaa; --pc-lived: #4ec9b0; --pc-visit: #569cd6; }
       .pc-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
       .pc-hero h2 { margin: 0; }
       .pc-hero p { margin: 4px 0 0; color: var(--muted); max-width: 520px; }
       .pc-stats { display: flex; gap: 10px; flex-wrap: wrap; }
-      .pc-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; text-align: center; min-width: 78px; }
-      .pc-stat b { display: block; font-family: "Caveat", cursive; font-size: 28px; line-height: 1; color: var(--gold); }
+      .pc-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; text-align: center; min-width: 84px; }
+      .pc-stat b { display: block; font-family: var(--mono); font-size: 22px; line-height: 1.2; color: var(--gold); font-weight: 500; }
       .pc-stat span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-      .pc-mapwrap { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-      #pcMap { height: 430px; background: #aad3df; }
-      .pc-legend { position: absolute; z-index: 500; left: 10px; bottom: 10px; background: rgba(246,239,225,.95); color: var(--pc-ink); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-      .pc-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
-      .pc-play { position: absolute; z-index: 500; right: 10px; top: 10px; font-family: var(--mono); font-size: 12px; background: var(--pc-red); color: #fff; border: 0; border-radius: 999px; padding: 7px 13px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
-      .pc-play:hover { filter: brightness(1.1); }
-      .pc-pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); display: grid; place-items: center; }
-      .pc-pin span { transform: rotate(45deg); font-size: 12px; line-height: 1; }
-      .pc-pin.next { opacity: .75; border-style: dashed; }
-      .pc-tip { font-family: "Caveat", cursive; font-size: 19px; font-weight: 700; color: var(--pc-ink); background: var(--pc-paper); border: 0; padding: 1px 8px; border-radius: 4px; }
+      .pc-mapwrap { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+      #pcMap { height: 520px; background: #1b1b1b; }
+      #pcMap .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.35); }
+      .pc-legend { position: absolute; z-index: 500; left: 10px; bottom: 10px; background: rgba(37,37,38,.94); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; font-family: var(--mono); font-size: 11.5px; display: flex; gap: 12px; flex-wrap: wrap; }
+      .pc-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+      .pc-play { position: absolute; z-index: 500; right: 10px; top: 10px; font-family: var(--mono); font-size: 12px; background: var(--accent); color: #fff; border: 0; border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+      .pc-play:hover { filter: brightness(1.12); }
+      .pc-pin { width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #1e1e1e; box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.5); display: grid; place-items: center; }
+      .pc-pin span { transform: rotate(45deg); font-size: 11px; line-height: 1; }
+      .pc-tip { font-family: var(--mono); font-size: 11.5px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 2px 7px; border-radius: 4px; box-shadow: none; }
       .pc-tip::before { display: none; }
-      .pc-pop b { font-family: "Caveat", cursive; font-size: 24px; display: block; line-height: 1.1; color: #2b2418; }
-      .pc-pop small { font-family: var(--mono); font-size: 10.5px; color: #6b604c; text-transform: uppercase; letter-spacing: .05em; }
-      .pc-pop p { margin: 6px 0 0 !important; font-family: "Caveat", cursive; font-size: 18px; line-height: 1.25; color: #2b2418; }
-      #pcMap .leaflet-popup-content-wrapper { background: #f6efe1; border-radius: 6px; }
-      #pcMap .leaflet-popup-tip { background: #f6efe1; }
-      #pcMap { height: 520px; }
+      #pcMap .leaflet-popup-content-wrapper, #pcMap .leaflet-popup-tip { background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.5); border-radius: 6px; }
+      #pcMap .leaflet-popup-close-button { color: var(--muted); }
+      .pc-pop b { font-family: var(--sans); font-size: 15px; display: block; color: #fff; }
+      .pc-pop small { font-family: var(--mono); font-size: 10.5px; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
+      .pc-pop p { margin: 6px 0 0 !important; font-size: 13px; line-height: 1.5; color: var(--ink); }
+      #pcMap .leaflet-control-zoom a { background: var(--paper); color: var(--ink); border-color: var(--line); }
+      #pcMap .leaflet-control-attribution { background: rgba(30,30,30,.8); color: var(--muted); }
+      #pcMap .leaflet-control-attribution a { color: var(--research); }
     </style>
 
     <div class="pc-hero">
@@ -694,7 +695,7 @@
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 12,
         }).addTo(map);
         const full = route;
-        L.polyline(full.map((c) => c.ll), { color: "#d2493b", weight: 2.5, dashArray: "6 7", opacity: .85 }).addTo(map);
+        L.polyline(full.map((c) => c.ll), { color: "#dcdcaa", weight: 2, dashArray: "6 7", opacity: .8 }).addTo(map);
         markers = CITIES.map((c, i) => {
           const icon = L.divIcon({ className: "", html: `<div class="pc-pin${c.k === "next" ? " next" : ""}" style="background:${KCOL[c.k]}"><span>${c.e}</span></div>`, iconSize: [26, 26], iconAnchor: [4, 26] });
           return L.marker(c.ll, { icon, title: c.n, riseOnHover: true }).addTo(map)
