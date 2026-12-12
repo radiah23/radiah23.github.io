@@ -623,9 +623,6 @@
       .pc-tip::before { display: none; }
       #pcMap .leaflet-popup-content-wrapper, #pcMap .leaflet-popup-tip { background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.5); border-radius: 6px; }
       #pcMap .leaflet-popup-close-button { color: var(--muted); }
-      .pc-pop b { font-family: var(--sans); font-size: 15px; display: block; color: #fff; }
-      .pc-pop small { font-family: var(--mono); font-size: 10.5px; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
-      .pc-pop p { margin: 6px 0 0 !important; font-size: 13px; line-height: 1.5; color: var(--ink); }
       #pcMap .leaflet-control-zoom a { background: var(--paper); color: var(--ink); border-color: var(--line); }
       #pcMap .leaflet-control-attribution { background: rgba(30,30,30,.8); color: var(--muted); }
       #pcMap .leaflet-control-attribution a { color: var(--research); }
@@ -634,7 +631,7 @@
     <div class="pc-hero">
       <div>
         <h2>Postcards</h2>
-        <p>A little hobby corner: every place I've called home or wandered through so far. Click a pin to read its postcard, or press play to follow my route.</p>
+        <p>A little hobby corner: every place I've called home or wandered through so far. Press play to follow my route.</p>
       </div>
       <div class="pc-stats" id="pcStats"></div>
     </div>
@@ -650,23 +647,23 @@
     (() => {
       // kind: home | lived | visited | next. route: order along my life route (others are trips)
       const CITIES = [
-        { n: "Chittagong", c: "Bangladesh", f: "🇧🇩", ll: [22.3569, 91.7832], k: "home", tag: "where I'm from", e: "⚓", g: ["#0f7a5c", "#2fae7f"], route: 1, back: "Where I'm from. Bangladesh's biggest seaport, where the Karnaphuli River meets the Bay of Bengal." },
-        { n: "Dhaka", c: "Bangladesh", f: "🇧🇩", ll: [23.8103, 90.4125], k: "home", tag: "grew up here", e: "🛺", g: ["#c0392b", "#e67e22"], route: 2, back: "Where I grew up. Often called the rickshaw capital of the world." },
-        { n: "Northampton", c: "Massachusetts, USA", f: "🇺🇸", ll: [42.3251, -72.6412], k: "lived", tag: "Smith College", e: "🍂", g: ["#7b3f1d", "#d4772b"], route: 3, back: "College town. Home of Smith College, where I study Statistical & Data Sciences." },
-        { n: "New York", c: "New York, USA", f: "🇺🇸", ll: [40.7128, -74.006], k: "lived", tag: "summer 2026", e: "🗽", g: ["#1f3b73", "#3f7fd9"], route: 4, back: "Summer 2026. The city that never sleeps, and Central Park's 843 acres to escape to." },
-        { n: "Budapest", c: "Hungary", f: "🇭🇺", ll: [47.4979, 19.0402], k: "lived", tag: "living here now", e: "♨️", g: ["#8e2d2d", "#3d7a44"], route: 5, back: "Living here now (Fall 2026). Buda and Pest became one city in 1873; the thermal baths are a must." },
-        { n: "Vienna", c: "Austria", f: "🇦🇹", ll: [48.2082, 16.3738], k: "visited", tag: "visited", e: "☕", g: ["#9b1c2c", "#d9545f"], back: "Viennese coffee-house culture is listed as intangible cultural heritage." },
-        { n: "Prague", c: "Czechia", f: "🇨🇿", ll: [50.0755, 14.4378], k: "visited", tag: "visited", e: "🌉", g: ["#3b3561", "#7a6fb3"], back: "The Charles Bridge has crossed the Vltava since the 14th century." },
-        { n: "Paris", c: "France", f: "🇫🇷", ll: [48.8566, 2.3522], k: "visited", tag: "visited", e: "🥐", g: ["#284b8c", "#c9424a"], back: "The Eiffel Tower was built for the 1889 World's Fair." },
-        { n: "Barcelona", c: "Spain", f: "🇪🇸", ll: [41.3874, 2.1686], k: "visited", tag: "visited", e: "🏖️", g: ["#d35400", "#f1c40f"], back: "Gaudí's Sagrada Família has been under construction since 1882." },
-        { n: "Rome", c: "Italy", f: "🇮🇹", ll: [41.9028, 12.4964], k: "visited", tag: "visited", e: "🏛️", g: ["#a0522d", "#e8a15c"], back: "The Colosseum opened in AD 80. Throw a coin in the Trevi Fountain to come back." },
-        { n: "Florence", c: "Italy", f: "🇮🇹", ll: [43.7696, 11.2558], k: "visited", tag: "visited", e: "🎨", g: ["#8c3b1e", "#d98a4e"], back: "Brunelleschi's dome still crowns the cathedral, six centuries on." },
-        { n: "Milan", c: "Italy", f: "🇮🇹", ll: [45.4642, 9.19], k: "visited", tag: "visited", e: "👗", g: ["#2c3e50", "#7f8c8d"], back: "Fashion capital, and home of Leonardo's Last Supper." },
-        { n: "Lake Como", c: "Italy", f: "🇮🇹", ll: [46.016, 9.2572], k: "visited", tag: "visited", e: "⛵", g: ["#1e6f8c", "#5fc1d9"], back: "A lake shaped like an upside-down Y, ringed by mountains." },
-        { n: "Naples", c: "Italy", f: "🇮🇹", ll: [40.8518, 14.2681], k: "visited", tag: "visited", e: "🍕", g: ["#b03a2e", "#f4d03f"], back: "The home of Neapolitan pizza, with Vesuvius on the horizon." },
-        { n: "Sorrento", c: "Italy", f: "🇮🇹", ll: [40.6263, 14.3758], k: "visited", tag: "visited", e: "🍋", g: ["#c9a227", "#f7e463"], back: "Lemon country: this is where limoncello comes from." },
-        { n: "Positano", c: "Italy", f: "🇮🇹", ll: [40.6281, 14.485], k: "visited", tag: "visited", e: "🌅", g: ["#e2725b", "#f7b267"], back: "Pastel houses stacked down the cliffs to the sea." },
-        { n: "Amalfi", c: "Italy", f: "🇮🇹", ll: [40.634, 14.6027], k: "visited", tag: "visited", e: "🌊", g: ["#0e6ba8", "#58b4e8"], back: "Once a powerful maritime republic; now the town that names the whole coast." },
+        { n: "Chittagong", c: "Bangladesh", f: "🇧🇩", ll: [22.3569, 91.7832], k: "home", e: "⚓", g: ["#0f7a5c", "#2fae7f"], route: 1 },
+        { n: "Dhaka", c: "Bangladesh", f: "🇧🇩", ll: [23.8103, 90.4125], k: "home", e: "🛺", g: ["#c0392b", "#e67e22"], route: 2 },
+        { n: "Northampton", c: "Massachusetts, USA", f: "🇺🇸", ll: [42.3251, -72.6412], k: "lived", e: "🍂", g: ["#7b3f1d", "#d4772b"], route: 3 },
+        { n: "New York", c: "New York, USA", f: "🇺🇸", ll: [40.7128, -74.006], k: "lived", e: "🗽", g: ["#1f3b73", "#3f7fd9"], route: 4 },
+        { n: "Budapest", c: "Hungary", f: "🇭🇺", ll: [47.4979, 19.0402], k: "lived", e: "♨️", g: ["#8e2d2d", "#3d7a44"], route: 5 },
+        { n: "Vienna", c: "Austria", f: "🇦🇹", ll: [48.2082, 16.3738], k: "visited", e: "☕", g: ["#9b1c2c", "#d9545f"] },
+        { n: "Prague", c: "Czechia", f: "🇨🇿", ll: [50.0755, 14.4378], k: "visited", e: "🌉", g: ["#3b3561", "#7a6fb3"] },
+        { n: "Paris", c: "France", f: "🇫🇷", ll: [48.8566, 2.3522], k: "visited", e: "🥐", g: ["#284b8c", "#c9424a"] },
+        { n: "Barcelona", c: "Spain", f: "🇪🇸", ll: [41.3874, 2.1686], k: "visited", e: "🏖️", g: ["#d35400", "#f1c40f"] },
+        { n: "Rome", c: "Italy", f: "🇮🇹", ll: [41.9028, 12.4964], k: "visited", e: "🏛️", g: ["#a0522d", "#e8a15c"] },
+        { n: "Florence", c: "Italy", f: "🇮🇹", ll: [43.7696, 11.2558], k: "visited", e: "🎨", g: ["#8c3b1e", "#d98a4e"] },
+        { n: "Milan", c: "Italy", f: "🇮🇹", ll: [45.4642, 9.19], k: "visited", e: "👗", g: ["#2c3e50", "#7f8c8d"] },
+        { n: "Lake Como", c: "Italy", f: "🇮🇹", ll: [46.016, 9.2572], k: "visited", e: "⛵", g: ["#1e6f8c", "#5fc1d9"] },
+        { n: "Naples", c: "Italy", f: "🇮🇹", ll: [40.8518, 14.2681], k: "visited", e: "🍕", g: ["#b03a2e", "#f4d03f"] },
+        { n: "Sorrento", c: "Italy", f: "🇮🇹", ll: [40.6263, 14.3758], k: "visited", e: "🍋", g: ["#c9a227", "#f7e463"] },
+        { n: "Positano", c: "Italy", f: "🇮🇹", ll: [40.6281, 14.485], k: "visited", e: "🌅", g: ["#e2725b", "#f7b267"] },
+        { n: "Amalfi", c: "Italy", f: "🇮🇹", ll: [40.634, 14.6027], k: "visited", e: "🌊", g: ["#0e6ba8", "#58b4e8"] },
       ];
       const KCOL = { home: "var(--pc-home)", lived: "var(--pc-lived)", visited: "var(--pc-visit)", next: "var(--pc-next)" };
       const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -686,7 +683,7 @@
       function focusCity(i) {
         const c = CITIES[i];
         map.flyTo(c.ll, Math.max(map.getZoom(), 5), { duration: 1.1 });
-        markers[i].openPopup();
+        markers[i].openTooltip();
       }
       function initMap() {
         if (map || !window.L) return;
@@ -699,8 +696,7 @@
         markers = CITIES.map((c, i) => {
           const icon = L.divIcon({ className: "", html: `<div class="pc-pin${c.k === "next" ? " next" : ""}" style="background:${KCOL[c.k]}"><span>${c.e}</span></div>`, iconSize: [26, 26], iconAnchor: [4, 26] });
           return L.marker(c.ll, { icon, title: c.n, riseOnHover: true }).addTo(map)
-            .bindTooltip(`${c.f} ${esc(c.n)}`, { direction: "top", offset: [9, -24], className: "pc-tip" })
-            .bindPopup(`<div class="pc-pop"><b>${c.e} ${esc(c.n)}</b><small>${esc(c.c)} · ${esc(c.tag)}</small><p>${esc(c.back)}</p></div>`, { offset: [9, -22] })
+            .bindTooltip(`${c.f} ${esc(c.n)}, ${esc(c.c)}`, { direction: "top", offset: [9, -24], className: "pc-tip" })
             .on("click", () => focusCity(i));
         });
         map.fitBounds(L.latLngBounds(CITIES.map((c) => c.ll)), { padding: [30, 30] });
@@ -724,9 +720,9 @@
         let j = 0;
         const step = () => {
           const i = stops[j];
-          map.flyTo(CITIES[i].ll, 5, { duration: 1.6 }); markers[i].openPopup();
+          map.flyTo(CITIES[i].ll, 5, { duration: 1.6 }); markers.forEach((m) => m.closeTooltip()); markers[i].openTooltip();
           if (++j < stops.length) playing = setTimeout(step, 2300);
-          else playing = setTimeout(() => map.closePopup() || map.fitBounds(L.latLngBounds(CITIES.map((c) => c.ll)), { padding: [30, 30] }), 2600);
+          else playing = setTimeout(() => map.fitBounds(L.latLngBounds(CITIES.map((c) => c.ll)), { padding: [30, 30] }), 2600);
         };
         step();
       });
