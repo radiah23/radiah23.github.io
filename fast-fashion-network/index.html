@@ -128,7 +128,7 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
       <p class="eyebrow">Complex Networks · Aquincum Institute of Technology · Fall 2026</p>
       <h1>What happens to fast fashion when a hub fails?</h1>
       <p>Fast fashion runs on cheap labour, cheap materials and often unsafe factories, and its production sits in a few Asian countries. We modelled global clothing trade as a <strong>network of countries with a supply-and-demand market on top</strong>, then broke its biggest node to see what happens to prices and trade.</p>
-      <p class="byline">Flora &amp; Radiah · white paper, final model v4</p>
+      <p class="byline">Flora &amp; Radiah · final model</p>
       <p class="scrollhint">Scroll to follow the story ↓</p>
     </section>
 
@@ -158,7 +158,7 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
       <h2>Rana Plaza, Savar, 2013</h2>
       <p>On 24 April 2013 the Rana Plaza building, which housed five garment factories, collapsed outside Dhaka. <strong>1,134 people died.</strong> It is the deadliest disaster in the history of the garment industry.</p>
       <p>And yet Bangladesh's exports <strong>still rose about 16%</strong> the following year, to $23.86bn, while brands pushed prices down by about 6% instead of leaving. Five factories out of thousands barely moved the network.</p>
-      <p class="src">Sources: ILO chronology; The Daily Star (“Garment exports show resilience”); our <code>events.csv</code>.</p>
+      <p class="src">Sources: ILO chronology; The Daily Star (“Garment exports show resilience”).</p>
     </section>
 
     <section class="ch" data-step="fires">
@@ -170,7 +170,7 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
         <li><strong>Foshan textile fire, China, 2026:</strong> a fire in the world's largest clothing hub.</li>
       </ul>
       <p>Each event hits one point of the network. Our question was what happens when the point that gets hit is a <em>hub</em>.</p>
-      <p class="src">Sources: ILO; Express Tribune; our project slides and <code>events.csv</code>.</p>
+      <p class="src">Sources: ILO; Express Tribune; our project slides.</p>
     </section>
 
     <section class="ch" data-step="strike">
@@ -181,25 +181,20 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
         <div class="stat" style="--c:var(--y)"><b>16%</b><span>of Bangladesh's factories disrupted</span></div>
         <div class="stat" style="--c:var(--y)"><b>+140%</b><span>wage rise workers demand</span></div>
       </div>
-      <p>That 16% became the size of the shock in our first calibrated model.</p>
       <p class="src">Sources: BGMEA situation reports; Reuters via US News (31 Oct 2026).</p>
     </section>
 
     <section class="ch" data-step="questions">
-      <p class="eyebrow">03 · The questions</p>
+      <p class="eyebrow">03 · The question</p>
       <h2>What we set out to explore</h2>
-      <ol>
-        <li><strong>Hub shocks:</strong> what happens to the global supply chain when a hub is hit by a strike, a collapse or a fire?</li>
-        <li><strong>Rules:</strong> how do ethical and environmental rules change the network?</li>
-        <li><strong>Wages:</strong> do more factories in a country push wages up, and does production then move?</li>
-      </ol>
+      <p class="callout"><strong>Hub shocks:</strong> what happens to the global supply chain when a hub is hit?</p>
       <p>We planned five simulations, from brand ethics thresholds (a Schelling-type model) to factory growth by preferential attachment and the pollution haven effect. After feedback on our first presentation we chose <strong>one storyline: what happens when production in the biggest hub is reduced or removed</strong>, seen from an economic perspective.</p>
     </section>
 
     <section class="ch" data-step="network">
       <p class="eyebrow">04 · The model</p>
       <h2>A network of 5 producers and 2 markets</h2>
-      <p>The final model (v4) uses the real top five exporters, whose sizes follow a <strong>power law in rank</strong> (fitted α = 1.42), and two markets that take 70% and 30% of demand, like the EU and the USA.</p>
+      <p>The final model uses the real top five exporters, whose sizes follow a <strong>power law in rank</strong> (fitted α = 1.42), and two markets that take 70% and 30% of demand, like the EU and the USA.</p>
       <div class="legend" id="netLegend"></div>
       <p>Each producer keeps the <strong>minimum wage of its real counterpart</strong>, from $102 a month in Bangladesh to $655 in Turkey. Circle size is the share of production; line width is the trade flow.</p>
       <p class="src">The notebook names the producers X, Y, Z, V, W and the markets A and B; the map places them at their real counterparts.</p>
@@ -258,22 +253,29 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
         <div class="stat" style="--c:var(--red)"><b>−22%</b><span>clothing traded</span></div>
       </div>
       <p>The same shock to a random producer raises the price only 12%. Once the hub has lost about <strong>43% of its factories, every other producer is at full capacity</strong>: from there on, every factory lost is clothing nobody gets.</p>
-      <p>The surprise is <em>who</em> steps in. <strong>Turkey, the most expensive producer, grows the most (+40%)</strong>, because high costs left it with spare capacity. Bangladesh (+6%) and India (+8%) were already running at full speed.</p>
+      <p>The surprise is <em>who</em> steps in. <strong>Turkey, the most expensive producer, grows the most (+40%)</strong>, because high costs left it with spare capacity. Vietnam adds 10%, while Bangladesh (+6%) and India (+8%) were already running at full speed.</p>
       <figure><img src="img/who_takes_over.png" alt="Stacked area chart: production of each producer as the hub loses factories; Turkey takes over most of the lost output." loading="lazy"><figcaption>Who makes the clothing as the hub loses factories.</figcaption></figure>
       <figure><img src="img/network_before_after.png" alt="Network before and after the hub loses half its factories." loading="lazy"><figcaption>The network before and after: the hub halves, both markets get 22% less.</figcaption></figure>
     </section>
 
     <section class="ch" data-step="time">
       <p class="eyebrow">07 · Over time</p>
-      <h2>Strikes pass in weeks, fires last months</h2>
-      <p>In reality companies react step by step, and output needs capital, workers and materials. Each kind of event hits one of them, and each recovers at its own speed:</p>
-      <table class="t"><thead><tr><th>Event</th><th>Input hit</th><th style="text-align:right">Recovery</th></tr></thead><tbody>
-        <tr><td>Fire or collapse</td><td>factories (capital)</td><td class="n">~9 months</td></tr>
-        <tr><td>Fabric shortage</td><td>materials</td><td class="n">~3 months</td></tr>
-        <tr><td>Strike</td><td>workers</td><td class="n">~2 months</td></tr>
-      </tbody></table>
-      <p>Right after a shock the price jumps <em>above</em> the long-run equilibrium, because the other producers have not stepped in yet.</p>
-      <figure><img src="img/time_shock.png" alt="Price and output over time after the hub is hit by a fire, a strike or a fabric shortage." loading="lazy"><figcaption>Price over time for each kind of event.</figcaption></figure>
+      <h2>The price overshoots, then recovers in about 9 months</h2>
+      <p>So far the market jumped to its new equilibrium at once. In reality companies react step by step. We let the hub lose <strong>50% of its factories</strong> and ran the model month by month:</p>
+      <ul>
+        <li>Each month the other producers close only <strong>30%</strong> of the gap to their capacity.</li>
+        <li>The hub repairs <strong>8%</strong> of the remaining damage each month.</li>
+        <li>Expensive producers build new capacity while the price is high.</li>
+      </ul>
+      <div class="big">
+        <div class="stat" style="--c:var(--red)"><b>+51%</b><span>world price in the first month, above the instant +43%</span></div>
+        <div class="stat" style="--c:var(--ink)"><b>~9 mo</b><span>until the market is back to normal</span></div>
+      </div>
+      <p>Right after the shock the price jumps <em>above</em> the long-run equilibrium, because the others have not stepped in yet. It then falls as they ramp up and the hub rebuilds.</p>
+      <figure><img src="img/time_shock.png" alt="Price and trade over 24 months after the hub loses half its factories." loading="lazy"><figcaption>Price and trade, month by month, after the hub loses half its factories. Click to enlarge.</figcaption></figure>
+      <p><strong>Turkey</strong> has the most room and builds new capacity, so it grows most and longest (up to +28% in month 2). Bangladesh and India can add only a few percent.</p>
+      <figure><img src="img/time_producers.png" alt="Output change of each producer month by month after the hub is hit." loading="lazy"><figcaption>Who steps in, month by month.</figcaption></figure>
+      <p class="src">The reaction and repair speeds are our choices, not fitted to clothing data. The next chapter checks them against oil.</p>
     </section>
 
     <section class="ch" data-step="oil">
@@ -282,22 +284,12 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
       <p>Clothing has no good data on what happens in the days after a shock; oil does. On 14 September 2019 an attack on Abqaiq and Khurais cut <strong>5.7 million barrels a day, about 5% of world supply</strong>, and almost all of the world's spare capacity sat in Saudi Arabia itself, like our maxed-out cheap producers.</p>
       <p>We ran our time model on oil. With only <strong>two fitted numbers</strong> (repair half-life 5.5 days, inventories covering 66% of the gap) it passes through all four real Brent prices, from +14.6% on day 2 to 0% on day 13. Its output comes back on day 9, which we did not fit; reports say 2 to 4 weeks.</p>
       <figure><img src="img/oil_fit.png" alt="Model fitted to the real Brent price after the Abqaiq attack, and who fills the supply gap." loading="lazy"><figcaption>The model fitted to the real oil price (left) and who fills the gap (right).</figcaption></figure>
-      <div class="callout">Carried back to clothing, retail stock absorbs most of the first shock: the peak price rise falls from <strong>+51% to +15%</strong>.</div>
-    </section>
-
-    <section class="ch" data-step="calibrated">
-      <p class="eyebrow">09 · The full-size model</p>
-      <h2>Same 16% shock, very different hubs</h2>
-      <p>An earlier, fully calibrated version of the model has all <strong>8 producers and 5 markets</strong>, 40 trade links and a $299.8bn market, with each country's supply set to reproduce its 2024 exports. We applied the November 2026 strike's 16% to two countries:</p>
-      <div class="big">
-        <div class="stat" style="--c:var(--y)"><b>+1.1%</b><span>world price, 16% of Bangladesh's factories lost</span></div>
-        <div class="stat" style="--c:var(--x)"><b>+8.4%</b><span>world price, 16% of China's factories lost</span></div>
-      </div>
-      <p>Clothing traded falls from $299.8bn to $298.1bn for Bangladesh, but to $287.3bn for China. The same strike in the hub would move world prices almost eight times as much.</p>
+      <div class="callout">Carried back to clothing, retail stock (about two months of sales) absorbs most of the first shock: the peak price rise falls from <strong>+51% to +15%</strong>, and 54% of the stock is still left after a year.</div>
+      <figure><img src="img/with_stock.png" alt="Clothing price after the hub loses half its factories, with and without retail stock, and how much stock is used." loading="lazy"><figcaption>Clothing, run with the inventory cover fitted on oil.</figcaption></figure>
     </section>
 
     <section class="ch" data-step="reflect">
-      <p class="eyebrow">10 · Looking back</p>
+      <p class="eyebrow">09 · Looking back</p>
       <h2>What we learned, and what we'd do next</h2>
       <p>Our first model was extremely simple: fixed demand and proportional allocation. Adding each country's minimum wage gave us <strong>spare capacity</strong>, which proportional allocation could not show, and let us see how cheap and expensive producers react differently to the same shock.</p>
       <ul>
@@ -313,10 +305,11 @@ table.t td.n { text-align: right; font-family: var(--mono); font-size: 12.5px; }
       <p>The model is a Python notebook (NumPy, pandas, NetworkX, SciPy's <code>brentq</code> root-finder for the market-clearing price, matplotlib). The interactive chapter above re-runs the same equations, exported from the notebook.</p>
       <div class="btns">
         <a class="btn primary" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain" target="_blank" rel="noopener">⌥ GitHub repository</a>
-        <a class="btn" href="https://colab.research.google.com/github/radiah23/Modeling-Fast-Fashion-Supply-Chain/blob/main/Networks_FP_Model_v4.ipynb" target="_blank" rel="noopener">▶ Open model v4 in Colab</a>
-        <a class="btn" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain/tree/main/fast_fashion_dataset" target="_blank" rel="noopener">Dataset (9 CSVs)</a>
+        <a class="btn" href="https://colab.research.google.com/github/radiah23/Modeling-Fast-Fashion-Supply-Chain/blob/main/Fast_Fashion_Network_Final_Model.ipynb" target="_blank" rel="noopener">▶ Open the final model in Colab</a>
+        <a class="btn" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain/blob/main/Fast_Fashion_Network_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a>
+        <a class="btn" href="https://github.com/radiah23/Modeling-Fast-Fashion-Supply-Chain/tree/main/fast_fashion_dataset" target="_blank" rel="noopener">Dataset (2 CSVs)</a>
       </div>
-      <p class="src">Data: WTO; CEPII BACI (HS 61–62); BGMEA; ILO; ITUC Global Rights Index 2026; Yale EPI 2026; H&amp;M Group wage data; Head &amp; Mayer (2014); CRS, IEA and press reports on Abqaiq 2019. Full list with links in the repository README. Map tiles © OpenStreetMap contributors.</p>
+      <p class="src">Data: WTO; BGMEA; ILO; ITUC Global Rights Index 2026; Yale EPI 2026; H&amp;M Group wage data; Head &amp; Mayer (2014); CRS, IEA and press reports on Abqaiq 2019. Full list with links in the repository README. Map tiles © OpenStreetMap contributors.</p>
       <p class="byline">Flora &amp; Radiah · Structure and Dynamics of Complex Networks, AIT Budapest · Page by <a href="/">Radiah Khan</a></p>
     </section>
 
@@ -456,9 +449,8 @@ const STEPS = {
   supply:     () => { drawV4(null); return { b: [[-5, -110], [58, 140]] }; },
   sim:        () => { drawV4(currentStep()); return { b: [[-5, -110], [58, 140]] }; },
   result:     () => { drawV4(MODEL ? MODEL.steps[50] : null); return { b: [[-5, -110], [58, 140]] }; },
-  time:       () => { drawProducers({ dim: true, labels: false }); drawEvents([EVENTS.fires[2]]); return { c: [27, 108], z: 4 }; },
+  time:       () => { drawV4(MODEL ? MODEL.steps[50] : null); return { b: [[-5, -110], [58, 140]] }; },
   oil:        () => { drawEvents(EVENTS.oil); return { c: [25.5, 48], z: 5 }; },
-  calibrated: () => { drawProducers(); drawMarkets(); return { c: [30, 60], z: 2 }; },
   reflect:    () => { drawProducers({ labels: false }); drawMarkets({ dim: true }); return { c: [25, 60], z: 2 }; },
   end:        () => { drawProducers({ labels: false }); drawMarkets({ dim: true }); return { c: [25, 60], z: 2 }; },
 };
